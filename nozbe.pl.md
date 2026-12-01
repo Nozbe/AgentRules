@@ -59,5 +59,6 @@ Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy i
 | Checklist | Checklista |
 | Team | Zespół |
 | "To be reviewed" (section) | „Do sprawdzenia” (sekcja) |
+| "Documentation" (section) | „Dokumentacja” (sekcja) |
 | Director | Dyrektor |
 | Agent | Agent |

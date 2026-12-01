@@ -59,5 +59,6 @@ Fixed translations of Nozbe terms, used when generating `nozbe.pl.md`. Names of 
 | Checklist | Checklista |
 | Team | Zespół |
 | "To be reviewed" (section) | „Do sprawdzenia” (sekcja) |
+| "Documentation" (section) | „Dokumentacja” (sekcja) |
 | Director | Dyrektor |
 | Agent | Agent |

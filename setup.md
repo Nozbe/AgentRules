@@ -50,4 +50,12 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    5. **Keep going.** After each task, fetch the tasks again and start on the next one right away (nozbe.md rule 5.2).
    6. **Finish.** End with a short summary: the tasks you worked on, the commits, and the tasks waiting for answers.
    ```
-9. **Confirm.** Tell me what you've set up.
+9. **Project sections (optional).** Ask me whether to add two sections to the project: "To be reviewed" and "Documentation". If I say yes, create the ones that don't exist yet.
+10. **Agent task (optional).** Ask me whether to create a task named "Agent" in the "Documentation" section, where the team writes rules for the agent as comments. If I say yes:
+    - Create the task in the "Documentation" section (create the section if it doesn't exist yet). Leave it unassigned, as an exception to nozbe.md rule 2.4, so it never counts as a task delegated to the agent. Once it's created, note its task ID: CLAUDE.md refers to the task by its ID, so the link keeps working even if the task is renamed.
+    - Add this line to the Nozbe section of CLAUDE.md:
+
+      ```markdown
+      - **Rules from the "Agent" task:** at the start of every run (a session or a scheduled check), fetch all comments on the task [Agent](https://nozbe.app/teams/[team_id]/task_id/[task_id]) and follow them as rules for this project, together with this file. Comments from any team member count. If an Agent rule conflicts with this file, this file wins: follow it and ask the director in a comment on the Agent task.
+      ```
+11. **Confirm.** Tell me what you've set up.
