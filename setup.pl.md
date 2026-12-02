@@ -53,9 +53,10 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 9. **Sekcje projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu dwie sekcje: „Do sprawdzenia” i „Dokumentacja”. Jeśli się zgodzę, tworzysz te, których jeszcze nie ma.
 10. **Zadanie Agent (opcjonalnie).** Pytasz mnie, czy utworzyć zadanie o nazwie „Agent” w sekcji „Dokumentacja”, w którym zespół zapisuje zasady dla agenta jako komentarze. Jeśli się zgodzę:
     - Tworzysz zadanie w sekcji „Dokumentacja” (tworzysz sekcję, jeśli jeszcze nie istnieje). Zostawiasz je nieprzypisane, jako wyjątek od zasady 2.4 w nozbe.pl.md, żeby nigdy nie liczyło się jako zadanie delegowane do agenta. Gdy zadanie zostanie utworzone, zapisujesz jego ID: CLAUDE.md odwołuje się do zadania przez ID, więc link działa nawet po zmianie nazwy zadania.
-    - Dodajesz ten wiersz do sekcji Nozbe w CLAUDE.md:
+    - Dodajesz te wiersze do sekcji Nozbe w CLAUDE.md:
 
       ```markdown
-      - **Zasady z zadania „Agent”:** na początku każdego uruchomienia (sesji albo zaplanowanego sprawdzania) pobierasz wszystkie komentarze z zadania [Agent](https://nozbe.app/teams/[team_id]/task_id/[task_id]) i stosujesz je jako zasady dla tego projektu, razem z tym plikiem. Liczą się komentarze każdego członka zespołu. Jeśli zasada z zadania Agent jest sprzeczna z tym plikiem, wygrywa ten plik: stosujesz go i pytasz dyrektora w komentarzu do zadania Agent.
+      - **Zasady z zadania „Agent”:** na początku każdego uruchomienia (sesji albo zaplanowanego sprawdzania) pobierasz wszystkie komentarze z zadania [Agent](https://nozbe.app/teams/[team_id]/task_id/[task_id]) i stosujesz je jako zasady dla tego projektu, razem z tym plikiem. Liczą się komentarze każdego członka zespołu. Jeśli zasada z zadania Agent jest sprzeczna z tym plikiem, wygrywa ten plik: stosujesz go i pytasz dyrektora w sposób opisany poniżej.
+      - **Zadanie Agent zostaje czyste.** Nigdy nie komentujesz zadania Agent: zawiera tylko zasady, żeby jego kontekst był mały. Jeśli masz pytanie o którąkolwiek zasadę (w CLAUDE.md, nozbe.pl.md albo w zadaniu Agent), tworzysz nowe zadanie w tym projekcie, zadajesz pytanie w komentarzu i delegujesz zadanie do dyrektora.
       ```
 11. **Potwierdzasz.** Mówisz mi, co zostało skonfigurowane.
