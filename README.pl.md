@@ -9,7 +9,7 @@ Zestaw zasad pracy z agentami AI w Nozbe przez lokalne połączenie MCP.
 ## Pliki
 
 - [`nozbe.pl.md`](nozbe.pl.md): zasady pracy agenta AI w Nozbe — w którym zespole i projekcie pracuje, jak obsługuje zadania i komentarze oraz jak współpracuje z ludźmi.
-- [`setup.pl.md`](setup.pl.md): prompt do wstępnej konfiguracji repozytorium. Sprawdza połączenie z Nozbe, pyta o zespół, dyrektora, agenta i projekt, a potem dodaje je wraz z zasadami do CLAUDE.md repozytorium. Może też ustawić sprawdzanie co 15 minut, dzięki któremu agent sam bierze się za delegowane do niego zadania.
+- [`setup.pl.md`](setup.pl.md): prompt do wstępnej konfiguracji repozytorium. Sprawdza połączenie z Nozbe, pyta o zespół, dyrektora, agenta i projekt, a potem dodaje je wraz z zasadami do AGENTS.md repozytorium (CLAUDE.md go importuje, więc działa to z Claude Code i innymi agentami AI). Może też ustawić sprawdzanie co 15 minut, dzięki któremu agent sam bierze się za delegowane do niego zadania.
 
 Oba pliki są automatycznie tłumaczone z angielskich wersji źródłowych: [`nozbe.md`](nozbe.md) i [`setup.md`](setup.md).
 

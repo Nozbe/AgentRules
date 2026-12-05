@@ -9,7 +9,7 @@ A set of rules for working with AI agents in Nozbe over a local MCP connection.
 ## Files
 
 - [`nozbe.md`](nozbe.md): the rules for how an AI agent works in Nozbe — which team and project it works in, how it handles tasks and comments, and how it collaborates with people.
-- [`setup.md`](setup.md): a prompt for the initial setup of a repository. It checks the Nozbe connection, asks for the team, the director, the agent and the project, and adds them and the rules to the repository's CLAUDE.md. It can also set up a check every 15 minutes, so the agent picks up delegated tasks on its own.
+- [`setup.md`](setup.md): a prompt for the initial setup of a repository. It checks the Nozbe connection, asks for the team, the director, the agent and the project, and adds them and the rules to the repository's AGENTS.md (which CLAUDE.md imports, so it works with Claude Code and other AI agents). It can also set up a check every 15 minutes, so the agent picks up delegated tasks on its own.
 
 Each file has a Polish version, [`nozbe.pl.md`](nozbe.pl.md) and [`setup.pl.md`](setup.pl.md), translated automatically from the English one.
 

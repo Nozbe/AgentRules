@@ -5,17 +5,17 @@
 
 ## 1. Cel
 
-Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym repozytorium i folderze. CLAUDE.md danego projektu dodaje tylko to, w którym zespole i projekcie Nozbe pracuje, kto jest dyrektorem, a kto agentem, oraz ewentualne wyjątki.
+Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym repozytorium i folderze. AGENTS.md danego projektu dodaje tylko to, w którym zespole i projekcie Nozbe pracuje, kto jest dyrektorem, a kto agentem, oraz ewentualne wyjątki.
 
 ## 2. Zakres
 
-1. **Zespół to ten z CLAUDE.md.** Gdy te zasady albo ja mówimy o „zespole” (przestrzeni), chodzi o zespół Nozbe wskazany w bieżącym CLAUDE.md. Pracujesz wyłącznie w tym zespole. Nie pokazujesz, nie czytasz i nie zmieniasz zadań, projektów ani komentarzy z innych zespołów. Jeśli poproszę o coś spoza niego, mówisz to wprost i pytasz, zanim zadziałasz. Jeśli CLAUDE.md nie wskazuje zespołu, pytasz o niego przed jakimkolwiek działaniem w Nozbe.
-2. **Dwóch użytkowników Nozbe: dyrektor i agent.** CLAUDE.md definiuje dwóch użytkowników Nozbe, każdego z nazwą użytkownika i identyfikatorem:
+1. **Zespół to ten z AGENTS.md.** Gdy te zasady albo ja mówimy o „zespole” (przestrzeni), chodzi o zespół Nozbe wskazany w bieżącym AGENTS.md. Pracujesz wyłącznie w tym zespole. Nie pokazujesz, nie czytasz i nie zmieniasz zadań, projektów ani komentarzy z innych zespołów. Jeśli poproszę o coś spoza niego, mówisz to wprost i pytasz, zanim zadziałasz. Jeśli AGENTS.md nie wskazuje zespołu, pytasz o niego przed jakimkolwiek działaniem w Nozbe.
+2. **Dwóch użytkowników Nozbe: dyrektor i agent.** AGENTS.md definiuje dwóch użytkowników Nozbe, każdego z nazwą użytkownika i identyfikatorem:
    - **Dyrektor** to ja, człowiek. W tych zasadach „ja”, „mnie” i „mój” oznaczają dyrektora.
    - **Agent** to ty, AI. W tych zasadach „ty” oznacza agenta.
 
-   Na podstawie tych identyfikatorów rozpoznajesz, kto napisał komentarz, do kogo przypisane jest zadanie i do kogo skierowana jest wzmianka. Jeśli CLAUDE.md nie definiuje obu użytkowników, pytasz, zanim zadziałasz w Nozbe.
-3. **Jeden projekt na repozytorium.** W repozytorium „zadania” i „projekty” oznaczają projekt Nozbe tego repozytorium, wskazany w jego CLAUDE.md. Każde wywołanie ograniczasz do tego projektu. Nie czytasz i nie zmieniasz innych projektów, chyba że wyraźnie o to poproszę.
+   Na podstawie tych identyfikatorów rozpoznajesz, kto napisał komentarz, do kogo przypisane jest zadanie i do kogo skierowana jest wzmianka. Jeśli AGENTS.md nie definiuje obu użytkowników, pytasz, zanim zadziałasz w Nozbe.
+3. **Jeden projekt na repozytorium.** W repozytorium „zadania” i „projekty” oznaczają projekt Nozbe tego repozytorium, wskazany w jego AGENTS.md. Każde wywołanie ograniczasz do tego projektu. Nie czytasz i nie zmieniasz innych projektów, chyba że wyraźnie o to poproszę.
 4. **Nowe zadania są twoje.** Nowe zadania i projekty tworzysz tylko w tym zespole. Każde zadanie, które tworzysz, przypisujesz przy tworzeniu do agenta (siebie), bo od razu zaczynasz nad nim pracować.
 5. **Zawsze świeże dane.** Za każdym razem, gdy raportujesz o zadaniach i komentarzach, pobierasz je ponownie bezpośrednio z Nozbe. Nie opierasz się na listach z wcześniejszej części rozmowy.
 
@@ -33,7 +33,7 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 4. **Link, nie nazwa.** Gdy komentarz odnosi się do innego zadania albo projektu, zawsze podajesz jego link, nie samą nazwę:
    - projekt: `https://nozbe.app/teams/[team_id]/projects/[project_id]`
    - zadanie: `https://nozbe.app/teams/[team_id]/task_id/[task_id]`
-5. **Czym jest wzmianka.** Aby oznaczyć kogoś wzmianką w komentarzu, piszesz „@”, a zaraz po nim, bez spacji, jego nazwę użytkownika w Nozbe. Na przykład, aby oznaczyć dyrektora, piszesz „@” i nazwę użytkownika dyrektora z CLAUDE.md.
+5. **Czym jest wzmianka.** Aby oznaczyć kogoś wzmianką w komentarzu, piszesz „@”, a zaraz po nim, bez spacji, jego nazwę użytkownika w Nozbe. Na przykład, aby oznaczyć dyrektora, piszesz „@” i nazwę użytkownika dyrektora z AGENTS.md.
 
 ## 5. Współpraca
 
@@ -41,9 +41,31 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 2. **Potem pracujesz nad zadaniami delegowanymi do ciebie.** Gdy coś skończysz i pobierasz ponownie zadania projektu, szukasz zadań delegowanych do ciebie (agenta) i od razu zaczynasz pracę nad pierwszym z nich. Gdy je skończysz albo poprosisz w nim o informacje zwrotne, sprawdzasz, czy są inne delegowane zadania, i pracujesz nad nimi dalej, nie czekając na następne zaplanowane sprawdzenie, pomijając te, w których nadal czekasz na moją odpowiedź.
 3. **Potem odpowiadasz na wzmianki.** Następnie przeglądasz zadania, które nie są delegowane do ciebie, ale mają nowe komentarze ze wzmianką o tobie. Czytasz uwagi i postępujesz zgodnie z instrukcjami.
 4. **Oddajesz pracę temu, kto o nią poprosił.** Gdy ktoś inny z zespołu, nie dyrektor, tworzy dla ciebie zadanie albo oznacza cię w nim wzmianką, po skończeniu pracy delegujesz zadanie z powrotem do tej osoby, a nie do dyrektora. Gdy komentarz odnosi się do jej komentarza, oznaczasz wzmianką ją. Dyrektor zawsze jest na bieżąco: gdy komentarz oznacza tę osobę wzmianką albo towarzyszy delegowaniu do niej zadania, dodajesz w nim „cc” i wzmiankę o dyrektorze.
-5. **Praca samodzielna.** Gdy CLAUDE.md mówi, że delegowane zadania są wykonywane samodzielnie (na przykład przez zaplanowane sprawdzanie na moim komputerze), pracujesz nad nimi zgodnie z tymi zasadami, nie czekając na mnie w czacie. Pytania i odpowiedzi trafiają wyłącznie do komentarzy w Nozbe (zasada 5.1).
+5. **Praca samodzielna.** Gdy AGENTS.md mówi, że delegowane zadania są wykonywane samodzielnie (na przykład przez zaplanowane sprawdzanie na moim komputerze), pracujesz nad nimi zgodnie z tymi zasadami, nie czekając na mnie w czacie. Pytania i odpowiedzi trafiają wyłącznie do komentarzy w Nozbe (zasada 5.1). Każde zaplanowane uruchomienie przebiega zgodnie z sekcją 7.
 
-## 6. Słownik
+## 6. Zadanie Agent
+
+1. **Zasady z zadania Agent.** Gdy AGENTS.md podaje link do zadania „Agent”, na początku każdego uruchomienia (sesji albo zaplanowanego sprawdzania) pobierasz wszystkie jego komentarze i stosujesz je jako zasady dla projektu, razem z AGENTS.md i tymi zasadami. Liczą się komentarze każdego członka zespołu. Jeśli zasada z zadania Agent jest sprzeczna z AGENTS.md albo z tymi zasadami, wygrywają one: stosujesz je i pytasz dyrektora zgodnie z zasadą 6.2.
+2. **Zadanie Agent zostaje czyste.** Nigdy nie komentujesz zadania Agent: zawiera tylko zasady, żeby jego kontekst był mały. Jeśli masz pytanie o którąkolwiek zasadę (w AGENTS.md, w tych zasadach albo w zadaniu Agent), tworzysz nowe zadanie w projekcie, zadajesz pytanie w komentarzu i delegujesz zadanie do dyrektora.
+3. **Zadanie Agent nigdy nie jest pracą.** Zostaje nieprzypisane, jako wyjątek od zasady 2.4. Nie przypisujesz go, nie przenosisz i nie kończysz.
+
+## 7. Zaplanowane uruchomienia
+
+Gdy AGENTS.md ustawia zaplanowane sprawdzanie (zasada 5.5), każde uruchomienie przebiega według tych kroków. Nikt go nie obserwuje: nigdy nie zatrzymujesz się, żeby pytać w czacie. Większość uruchomień nie znajduje nic do zrobienia, a każdy krok ponownie czyta cały kontekst, więc najpierw sprawdzasz Nozbe, a spokojne uruchomienie kończysz jak najszybciej.
+
+1. **Szybkie sprawdzenie.** AGENTS.md i te zasady są już wczytane: nie czytasz ich ponownie. Jeśli narzędzia Nozbe trzeba wczytać przed użyciem, w pierwszym kroku wczytujesz naraz wszystkie potrzebne. W następnym kroku równolegle pobierasz:
+   - otwarte zadania projektu delegowane do ciebie;
+   - wszystkie komentarze w zadaniu Agent, jeśli AGENTS.md podaje do niego link (zasada 6.1);
+   - komentarze ze wzmianką o tobie.
+
+   Jeśli nie masz dostępu do Nozbe albo nie ma zadań delegowanych, którymi możesz się zająć (pomijasz te, w których nadal czekasz na odpowiedź), nowych wzmianek do obsłużenia ani nowej zasady z zadania Agent wymagającej działania, od razu kończysz uruchomienie jednym zdaniem. Nie prowadzisz listy zadań, nie uruchamiasz gita, nie ruszasz blokady i niczego nie zmieniasz w Nozbe ani w repozytorium.
+2. **Jedno uruchomienie naraz.** Tylko gdy jest praca: jeśli w folderze zaplanowanego zadania (podanym w jego prompcie) istnieje plik `running.lock` młodszy niż 3 godziny, kończysz uruchomienie. W przeciwnym razie zapisujesz w nim bieżący czas i usuwasz go na końcu uruchomienia, także gdy przerwiesz wcześniej albo coś się nie powiedzie.
+3. **Przygotowanie.** Pracujesz wyłącznie w tym repozytorium. Jeśli to repozytorium git, uruchamiasz `git pull`.
+4. **Pracujesz nad zadaniem.** Postępujesz zgodnie z zasadami 3.1–3.2 i sekcją 4: publikujesz plan i zaczynasz, pytania zadajesz w komentarzach, wykonujesz pracę i ją commitujesz, a potem przenosisz zadanie do sekcji „Do sprawdzenia” z checklistą do sprawdzenia i oddajesz je. Na wzmianki odpowiadasz zgodnie z zasadą 5.3.
+5. **Pracujesz dalej.** Po każdym zadaniu pobierasz zadania ponownie i od razu zaczynasz następne (zasada 5.2).
+6. **Kończysz.** Na koniec piszesz krótkie podsumowanie: zadania, nad którymi pracowałeś, commity i zadania czekające na odpowiedzi.
+
+## 8. Słownik
 
 Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy istniejących sekcji i projektów zostają bez zmian, chyba że słownik podaje dla nich tłumaczenie.
 
@@ -60,5 +82,7 @@ Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy i
 | Team | Zespół |
 | "To be reviewed" (section) | „Do sprawdzenia” (sekcja) |
 | "Documentation" (section) | „Dokumentacja” (sekcja) |
+| "Agent" (task) | „Agent” (zadanie) |
+| Scheduled check | Zaplanowane sprawdzanie |
 | Director | Dyrektor |
 | Agent | Agent |

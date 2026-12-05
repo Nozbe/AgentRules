@@ -6,7 +6,7 @@ This repository holds the rules for how AI works with Nozbe, in English and Poli
 
 - `nozbe.md`: the rules in English. **This is the source of truth.**
 - `nozbe.pl.md`: the Polish translation, generated from `nozbe.md`.
-- `setup.md`: a prompt that connects a repository to Nozbe and writes the team, director, agent and project to its CLAUDE.md. **The English version is the source of truth.**
+- `setup.md`: a prompt that connects a repository to Nozbe and writes the team, director, agent and project to its AGENTS.md. **The English version is the source of truth.**
 - `setup.pl.md`: the Polish translation, generated from `setup.md`.
 - `README.md`: a short description of the repository for GitHub.
 - `README.pl.md`: the Polish translation of `README.md`.
@@ -22,7 +22,7 @@ This repository holds the rules for how AI works with Nozbe, in English and Poli
 - **Translate using the glossary.** When updating a Polish file (`nozbe.pl.md`, `setup.pl.md`), use the glossary at the end of `nozbe.md` for Nozbe terms. Section and project names stay as they are unless the glossary gives a translation (for example "To be reviewed" → „Do sprawdzenia”).
 - **Polish links.** In Polish files, links to nozbe.com point to the Polish site: add `/pl/` after `nozbe.com` (for example `https://nozbe.com/pl/` or `https://nozbe.com/pl/ai`).
 - **Keep both files in step.** Each English file and its Polish file (`nozbe.md` and `nozbe.pl.md`, `setup.md` and `setup.pl.md`, `README.md` and `README.pl.md`) always have the same sections, rules and numbering.
-- **General rules only.** `nozbe.md` holds rules that apply everywhere. Team, project and user names and IDs belong in each repository's own CLAUDE.md, not in the rules.
+- **General rules only.** `nozbe.md` holds rules that apply everywhere. Team, project and user names and IDs belong in each repository's own AGENTS.md, not in the rules.
 - **Commit and push.** Once we've agreed on a change, commit it and push it to `main` on GitHub straight away.
 - **Mark your own additions.** When a change includes something I didn't ask for, say so, so I can remove it.
 
