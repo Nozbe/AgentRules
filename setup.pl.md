@@ -30,23 +30,31 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
    - **Skopiować je.** Pobierasz `nozbe.pl.md` z repozytorium i wklejasz jego zawartość do CLAUDE.md.
    - **Dodać odwołanie.** Dodajesz `@nozbe.pl.md` do CLAUDE.md. Sam skopiuję `nozbe.pl.md` do repozytorium.
 8. **Zaplanowane sprawdzanie.** Pytasz mnie, czy zadania delegowane do agenta mają być wykonywane samodzielnie (zasada 5.5 w nozbe.pl.md). Jeśli się zgodzę:
-   - Tworzysz w Claude na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut, z poniższym promptem. Wpisujesz w nim pełną ścieżkę repozytorium.
+   - Tworzysz w Claude na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut od 7:00 do 22:00 (cron `*/15 7-21 * * *`, w czasie lokalnym), z poniższym promptem. Wpisujesz w nim pełną ścieżkę repozytorium i folder zadania. Jeśli podam inne godziny, używasz ich.
    - Dodajesz ten wiersz do sekcji Nozbe w CLAUDE.md:
 
      ```markdown
-     - **Zaplanowane sprawdzanie:** co 15 minut na komputerze dyrektora (zasada 5.5 w nozbe.pl.md).
+     - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora (zasada 5.5 w nozbe.pl.md).
      ```
    - Mówisz mi, że sprawdzanie działa tylko wtedy, gdy ten komputer jest włączony, a Claude otwarty.
+
+   Większość uruchomień nie znajduje nic do zrobienia, więc prompt najpierw sprawdza Nozbe i kończy spokojne uruchomienie po jednej rundzie wywołań Nozbe. Każdy krok uruchomienia ponownie czyta cały kontekst (zasady i listę narzędzi), więc każdy pominięty krok oszczędza tokeny.
 
    Prompt zaplanowanego zadania:
 
    ```markdown
    Jesteś agentem tego repozytorium: [ścieżka repozytorium]. Nikt nie obserwuje tej sesji: nigdy nie zatrzymujesz się, żeby zadawać pytania w czacie. Pytania trafiają do komentarzy w Nozbe.
 
-   1. **Jedno uruchomienie naraz.** Jeśli w folderze tego zadania istnieje plik `running.lock` młodszy niż 3 godziny, kończysz uruchomienie. W przeciwnym razie zapisujesz w nim bieżący czas i usuwasz go na końcu uruchomienia, także gdy przerwiesz wcześniej albo coś się nie powiedzie.
-   2. **Wczytujesz zasady.** Pracujesz wyłącznie w tym repozytorium. Czytasz w całości jego CLAUDE.md i `nozbe.pl.md` i postępujesz zgodnie z nimi. Jeśli to repozytorium git, najpierw uruchamiasz `git pull`. Jeśli nie masz dostępu do Nozbe, kończysz uruchomienie.
-   3. **Szukasz pracy.** Pobierasz otwarte zadania projektu delegowane do agenta, razem z komentarzami. Pomijasz zadania, w których nadal czekasz na odpowiedź. Jeśli takich nie ma, odpowiadasz na nowe wzmianki o agencie (zasada 5.3 w nozbe.pl.md). Jeśli nie ma nic, kończysz uruchomienie po cichu, bez komentarzy i bez zmian.
-   4. **Pracujesz nad zadaniem.** Postępujesz zgodnie z nozbe.pl.md, zasadami 3.1–3.2 i sekcją 4: publikujesz plan i zaczynasz, pytania zadajesz w komentarzach, wykonujesz pracę i ją commitujesz, a potem przenosisz zadanie do sekcji „Do sprawdzenia” z checklistą do sprawdzenia i oddajesz je.
+   Większość uruchomień nie znajduje nic do zrobienia, więc najpierw sprawdzasz Nozbe, a spokojne uruchomienie kończysz jak najszybciej.
+
+   1. **Szybkie sprawdzenie.** CLAUDE.md repozytorium (razem z nozbe.pl.md) jest już wczytany: nie czytasz go ponownie. W pierwszym kroku wczytujesz potrzebne narzędzia Nozbe jednym wywołaniem ToolSearch. W następnym kroku równolegle, z ID z CLAUDE.md, pobierasz:
+      - otwarte zadania projektu delegowane do agenta;
+      - wszystkie komentarze w zadaniu Agent, jeśli CLAUDE.md je wskazuje (wymaga ich przy każdym uruchomieniu);
+      - komentarze ze wzmianką o agencie.
+      Jeśli nie ma zadań delegowanych, którymi możesz się zająć (pomijasz te, w których nadal czekasz na odpowiedź), nowych wzmianek do obsłużenia ani nowej zasady z zadania Agent wymagającej działania, od razu kończysz uruchomienie jednym zdaniem. Nie prowadzisz listy zadań, nie uruchamiasz gita, nie ruszasz blokady i niczego nie zmieniasz w Nozbe ani w repozytorium.
+   2. **Jedno uruchomienie naraz.** Tylko gdy jest praca: jeśli w folderze tego zadania ([folder zadania]) istnieje plik `running.lock` młodszy niż 3 godziny, kończysz uruchomienie. W przeciwnym razie zapisujesz w nim bieżący czas i usuwasz go na końcu uruchomienia, także gdy przerwiesz wcześniej albo coś się nie powiedzie.
+   3. **Przygotowanie.** Pracujesz wyłącznie w tym repozytorium. Jeśli to repozytorium git, uruchamiasz `git pull`. Postępujesz zgodnie z CLAUDE.md, nozbe.pl.md i zasadami z zadania Agent. Jeśli nie masz dostępu do Nozbe, kończysz uruchomienie.
+   4. **Pracujesz nad zadaniem.** Postępujesz zgodnie z nozbe.pl.md, zasadami 3.1–3.2 i sekcją 4: publikujesz plan i zaczynasz, pytania zadajesz w komentarzach, wykonujesz pracę i ją commitujesz, a potem przenosisz zadanie do sekcji „Do sprawdzenia” z checklistą do sprawdzenia i oddajesz je. Na wzmianki odpowiadasz zgodnie z zasadą 5.3 w nozbe.pl.md.
    5. **Pracujesz dalej.** Po każdym zadaniu pobierasz zadania ponownie i od razu zaczynasz następne (zasada 5.2 w nozbe.pl.md).
    6. **Kończysz.** Na koniec piszesz krótkie podsumowanie: zadania, nad którymi pracowałeś, commity i zadania czekające na odpowiedzi.
    ```
