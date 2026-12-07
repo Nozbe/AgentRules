@@ -39,7 +39,24 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer (nozbe.md section 7).
      ```
    - Add `.scheduled/` to the repository's `.gitignore` (create the file if needed). The lock file goes there (nozbe.md rule 7.2).
-   - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. Show me allow rules for the commands the runs need: `git pull`, `git add`, `git commit`, `git push`, removing `.scheduled/running.lock`, `date`, plus the project's build and test commands. Ask me to add them to the repository's `.claude/settings.json` (or my AI app's equivalent) myself: you can't change your own permissions.
+   - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. You can't change your own permissions, so give me a terminal command to run myself that creates the repository's `.claude/settings.json` (or my AI app's equivalent) with allow rules for the commands the runs need. Fill in the repository's full path, and add the project's build and test commands if it has any. Leave out `git push` if this repository is never pushed without my consent. If `.claude/settings.json` already exists, show me the lines to add to its `allow` list instead. Once I've run it, commit the file like any other change.
+
+     ```bash
+     mkdir -p [repository path]/.claude && cat > [repository path]/.claude/settings.json <<'EOF'
+     {
+       "permissions": {
+         "allow": [
+           "Bash(git pull:*)",
+           "Bash(git add:*)",
+           "Bash(git commit:*)",
+           "Bash(git push:*)",
+           "Bash(rm [repository path]/.scheduled/running.lock)",
+           "Bash(date:*)"
+         ]
+       }
+     }
+     EOF
+     ```
    - Tell me that the check only runs while this computer is on and the app is open.
 
    The scheduled task's prompt:

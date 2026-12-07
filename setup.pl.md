@@ -39,7 +39,24 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
      - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora (sekcja 7 w nozbe.pl.md).
      ```
    - Dodajesz `.scheduled/` do pliku `.gitignore` repozytorium (tworzysz go w razie potrzeby). Tam trafia plik blokady (zasada 7.2 w nozbe.pl.md).
-   - Uruchomienia bez nadzoru nie mogą prosić o zgodę, więc każde polecenie powłoki, którego wcześniej nie dozwolono, zostaje odrzucone. Pokazujesz mi reguły zezwoleń dla poleceń potrzebnych w uruchomieniach: `git pull`, `git add`, `git commit`, `git push`, usuwanie `.scheduled/running.lock`, `date` oraz polecenia budowania i testów projektu. Prosisz, żebym sam dodał je do pliku `.claude/settings.json` repozytorium (albo odpowiednika w mojej aplikacji AI): nie możesz zmieniać własnych uprawnień.
+   - Uruchomienia bez nadzoru nie mogą prosić o zgodę, więc każde polecenie powłoki, którego wcześniej nie dozwolono, zostaje odrzucone. Nie możesz zmieniać własnych uprawnień, więc dajesz mi polecenie terminala do samodzielnego uruchomienia, które tworzy plik `.claude/settings.json` repozytorium (albo odpowiednik w mojej aplikacji AI) z regułami zezwoleń dla poleceń potrzebnych w uruchomieniach. Wpisujesz pełną ścieżkę repozytorium i dodajesz polecenia budowania i testów projektu, jeśli je ma. Pomijasz `git push`, jeśli tego repozytorium nigdy nie wypycha się bez mojej zgody. Jeśli plik `.claude/settings.json` już istnieje, zamiast tego pokazujesz mi wiersze do dodania do jego listy `allow`. Gdy je uruchomię, commitujesz plik jak każdą inną zmianę.
+
+     ```bash
+     mkdir -p [ścieżka repozytorium]/.claude && cat > [ścieżka repozytorium]/.claude/settings.json <<'EOF'
+     {
+       "permissions": {
+         "allow": [
+           "Bash(git pull:*)",
+           "Bash(git add:*)",
+           "Bash(git commit:*)",
+           "Bash(git push:*)",
+           "Bash(rm [ścieżka repozytorium]/.scheduled/running.lock)",
+           "Bash(date:*)"
+         ]
+       }
+     }
+     EOF
+     ```
    - Mówisz mi, że sprawdzanie działa tylko wtedy, gdy ten komputer jest włączony, a aplikacja otwarta.
 
    Prompt zaplanowanego zadania:
