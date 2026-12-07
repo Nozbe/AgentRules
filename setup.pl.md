@@ -32,18 +32,20 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
    - **Skopiować je.** Pobierasz `nozbe.pl.md` z repozytorium i wklejasz jego zawartość do AGENTS.md.
    - **Dodać odwołanie.** Dodajesz `@nozbe.pl.md` do AGENTS.md. Sam skopiuję `nozbe.pl.md` do repozytorium.
 8. **Zaplanowane sprawdzanie.** Pytasz mnie, czy zadania delegowane do agenta mają być wykonywane samodzielnie (zasada 5.5 w nozbe.pl.md). Jeśli się zgodzę:
-   - Tworzysz w Claude (albo w aplikacji AI, której używam) na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut od 7:00 do 22:00 (cron `*/15 7-21 * * *`, w czasie lokalnym), z poniższym promptem. Wpisujesz w nim pełną ścieżkę repozytorium i folder zadania. Jeśli podam inne godziny, używasz ich.
+   - Tworzysz w Claude (albo w aplikacji AI, której używam) na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut od 7:00 do 22:00 (cron `*/15 7-21 * * *`, w czasie lokalnym), z poniższym promptem. Wpisujesz w nim pełną ścieżkę repozytorium. Jeśli podam inne godziny, używasz ich.
    - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md:
 
      ```markdown
      - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora (sekcja 7 w nozbe.pl.md).
      ```
+   - Dodajesz `.scheduled/` do pliku `.gitignore` repozytorium (tworzysz go w razie potrzeby). Tam trafia plik blokady (zasada 7.2 w nozbe.pl.md).
+   - Uruchomienia bez nadzoru nie mogą prosić o zgodę, więc każde polecenie powłoki, którego wcześniej nie dozwolono, zostaje odrzucone. Pokazujesz mi reguły zezwoleń dla poleceń potrzebnych w uruchomieniach: `git pull`, `git add`, `git commit`, `git push`, usuwanie `.scheduled/running.lock`, `date` oraz polecenia budowania i testów projektu. Prosisz, żebym sam dodał je do pliku `.claude/settings.json` repozytorium (albo odpowiednika w mojej aplikacji AI): nie możesz zmieniać własnych uprawnień.
    - Mówisz mi, że sprawdzanie działa tylko wtedy, gdy ten komputer jest włączony, a aplikacja otwarta.
 
    Prompt zaplanowanego zadania:
 
    ```markdown
-   Jesteś agentem tego repozytorium: [ścieżka repozytorium]. Wykonaj jedno zaplanowane uruchomienie zgodnie z sekcją 7 w nozbe.pl.md. Folder tego zaplanowanego zadania: [folder zadania].
+   Jesteś agentem tego repozytorium: [ścieżka repozytorium]. Wykonaj jedno zaplanowane uruchomienie zgodnie z sekcją 7 w nozbe.pl.md.
    ```
 9. **Sekcje projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu dwie sekcje: „Do sprawdzenia” i „Dokumentacja”. Jeśli się zgodzę, tworzysz te, których jeszcze nie ma.
 10. **Zadanie Agent (opcjonalnie).** Pytasz mnie, czy utworzyć zadanie o nazwie „Agent” w sekcji „Dokumentacja”, w którym zespół zapisuje zasady dla agenta jako komentarze (sekcja 6 w nozbe.pl.md). Jeśli się zgodzę:
@@ -53,4 +55,19 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
       ```markdown
       - **Zadanie Agent:** [Agent](https://nozbe.app/teams/[team_id]/task_id/[task_id]) (sekcja 6 w nozbe.pl.md).
       ```
-11. **Potwierdzasz.** Mówisz mi, co zostało skonfigurowane.
+11. **Tańsze sprawdzanie (opcjonalnie).** Tylko jeśli w kroku 8 ustawiono zaplanowane sprawdzanie. Większość sprawdzeń nie znajduje nic do zrobienia, więc pytasz mnie, czy uruchamiać je na tanim modelu i przekazywać pracę pomocnikowi na mocniejszym (zasada 7.7 w nozbe.pl.md). Jeśli się zgodzę:
+    - Pytasz, jakich modeli użyć. Proponujesz najtańszy do sprawdzania (na przykład Claude Haiku) i najmocniejszy dla pomocnika (na przykład Claude Opus).
+    - Ustawiasz model zaplanowanego zadania na model sprawdzania i zastępujesz jego prompt poniższym.
+    - Zmieniasz wiersz o zaplanowanym sprawdzaniu w AGENTS.md na:
+
+      ```markdown
+      - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora, na [model sprawdzania], z pracą przekazywaną pomocnikowi na [model pomocnika] (sekcja 7 w nozbe.pl.md, zasada 7.7).
+      ```
+    - Proponujesz test: delegujesz zadanie do agenta („odpowiedz w komentarzu wynikiem polecenia `date`”). Po następnym uruchomieniu sprawdzasz, że zadanie ma plan, odpowiedź i przypiętą checklistę, jest w sekcji „Do sprawdzenia” przypisane do mnie, a folder `.scheduled/` jest pusty.
+
+    Prompt zaplanowanego zadania:
+
+    ```markdown
+    Jesteś zaplanowanym sprawdzaniem tego repozytorium: [ścieżka repozytorium]. Wykonaj jedno zaplanowane uruchomienie zgodnie z sekcją 7 w nozbe.pl.md i przekaż ewentualną pracę pomocnikowi na [model pomocnika] (zasada 7.7).
+    ```
+12. **Potwierdzasz.** Mówisz mi, co zostało skonfigurowane.

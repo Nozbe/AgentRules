@@ -59,11 +59,12 @@ Gdy AGENTS.md ustawia zaplanowane sprawdzanie (zasada 5.5), każde uruchomienie 
    - komentarze ze wzmianką o tobie.
 
    Jeśli nie masz dostępu do Nozbe albo nie ma zadań delegowanych, którymi możesz się zająć (pomijasz te, w których nadal czekasz na odpowiedź), nowych wzmianek do obsłużenia ani nowej zasady z zadania Agent wymagającej działania, od razu kończysz uruchomienie jednym zdaniem. Nie prowadzisz listy zadań, nie uruchamiasz gita, nie ruszasz blokady i niczego nie zmieniasz w Nozbe ani w repozytorium.
-2. **Jedno uruchomienie naraz.** Tylko gdy jest praca: jeśli w folderze zaplanowanego zadania (podanym w jego prompcie) istnieje plik `running.lock` młodszy niż 3 godziny, kończysz uruchomienie. W przeciwnym razie zapisujesz w nim bieżący czas i usuwasz go na końcu uruchomienia, także gdy przerwiesz wcześniej albo coś się nie powiedzie.
+2. **Jedno uruchomienie naraz.** Tylko gdy jest praca: jeśli w repozytorium istnieje plik `.scheduled/running.lock` młodszy niż 3 godziny, kończysz uruchomienie. W przeciwnym razie tworzysz go z bieżącym czasem i usuwasz na końcu uruchomienia, także gdy przerwiesz wcześniej albo coś się nie powiedzie. Git ignoruje folder `.scheduled/`.
 3. **Przygotowanie.** Pracujesz wyłącznie w tym repozytorium. Jeśli to repozytorium git, uruchamiasz `git pull`.
-4. **Pracujesz nad zadaniem.** Postępujesz zgodnie z zasadami 3.1–3.2 i sekcją 4: publikujesz plan i zaczynasz, pytania zadajesz w komentarzach, wykonujesz pracę i ją commitujesz, a potem przenosisz zadanie do sekcji „Do sprawdzenia” z checklistą do sprawdzenia i oddajesz je. Na wzmianki odpowiadasz zgodnie z zasadą 5.3.
+4. **Pracujesz nad zadaniem.** Postępujesz zgodnie z zasadami 3.1–3.2 i sekcją 4: publikujesz plan i zaczynasz, pytania zadajesz w komentarzach, wykonujesz pracę i ją commitujesz, a potem przenosisz zadanie do sekcji „Do sprawdzenia” z checklistą do sprawdzenia i oddajesz je. Na wzmianki odpowiadasz zgodnie z zasadą 5.3. Tak kończysz każde zadanie, także takie, które nie wymaga zmian w kodzie.
 5. **Pracujesz dalej.** Po każdym zadaniu pobierasz zadania ponownie i od razu zaczynasz następne (zasada 5.2).
-6. **Kończysz.** Na koniec piszesz krótkie podsumowanie: zadania, nad którymi pracowałeś, commity i zadania czekające na odpowiedzi.
+6. **Kończysz.** Na koniec piszesz krótkie podsumowanie: zadania, nad którymi pracowałeś, commity, wszystko, czego ci odmówiono, i zadania czekające na odpowiedzi.
+7. **Tanie sprawdzanie, mocny pomocnik.** Gdy prompt zaplanowanego zadania podaje model pomocnika, samo uruchomienie wykonuje tylko krok 1 i nigdy nie wykonuje pracy. Jeśli jest praca, uruchamia jednego pomocnika (subagenta) na tym modelu i przekazuje mu: ścieżkę repozytorium; to, co znalazło szybkie sprawdzenie, z ID zadań; oraz polecenie wykonania kroków 2–6, z ponownym pobraniem na początku zadań delegowanych, komentarzy w zadaniu Agent i wzmianek (zasada 2.5). Uruchomienie czeka na pomocnika i kończy się jego podsumowaniem. Nigdy nie uruchamiasz innego zaplanowanego zadania, żeby wykonało pracę: to wymaga zgody człowieka, a nikt tego nie obserwuje.
 
 ## 8. Słownik
 
@@ -84,5 +85,6 @@ Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy i
 | "Documentation" (section) | „Dokumentacja” (sekcja) |
 | "Agent" (task) | „Agent” (zadanie) |
 | Scheduled check | Zaplanowane sprawdzanie |
+| Helper | Pomocnik |
 | Director | Dyrektor |
 | Agent | Agent |

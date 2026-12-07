@@ -59,11 +59,12 @@ When AGENTS.md sets up a scheduled check (rule 5.5), each run follows these step
    - comments that mention you.
 
    If Nozbe can't be reached, or there are no delegated tasks you can act on (skip those still waiting for an answer), no new mentions to follow up and no new Agent rule that asks for action, end the run right away with one sentence. Don't keep a task list, don't run git, don't touch the lock, and change nothing in Nozbe or the repository.
-2. **One run at a time.** Only when there is work: if `running.lock` in the scheduled task's folder (given in its prompt) exists and is less than 3 hours old, end the run. Otherwise write the current time into it, and delete it at the end of the run, also when you stop early or something fails.
+2. **One run at a time.** Only when there is work: if `.scheduled/running.lock` in the repository exists and is less than 3 hours old, end the run. Otherwise create it with the current time, and delete it at the end of the run, also when you stop early or something fails. Git ignores the `.scheduled/` folder.
 3. **Get ready.** Work only in the repository. If it's a git repository, run `git pull`.
-4. **Work on a task.** Follow rules 3.1 to 3.2 and section 4: post the plan and start, ask questions in comments, do the work and commit it, then move the task to "To be reviewed" with a review checklist, and hand it back. Follow up on mentions as in rule 5.3.
+4. **Work on a task.** Follow rules 3.1 to 3.2 and section 4: post the plan and start, ask questions in comments, do the work and commit it, then move the task to "To be reviewed" with a review checklist, and hand it back. Follow up on mentions as in rule 5.3. Finish every task this way, even when it needs no code changes.
 5. **Keep going.** After each task, fetch the tasks again and start on the next one right away (rule 5.2).
-6. **Finish.** End with a short summary: the tasks you worked on, the commits, and the tasks waiting for answers.
+6. **Finish.** End with a short summary: the tasks you worked on, the commits, anything that was denied, and the tasks waiting for answers.
+7. **Cheap check, strong helper.** When the scheduled task's prompt names a helper model, the run itself only does step 1 and never does the work. If there is work, it starts one helper (a subagent) on that model and tells it: the repository's path; what the quick check found, with task IDs; and to do steps 2–6, fetching the delegated tasks, the Agent task's comments and mentions again first (rule 2.5). The run waits for the helper and ends with its summary. Never start another scheduled task to do the work: that needs a person's approval, and nobody is watching.
 
 ## 8. Glossary
 
@@ -84,5 +85,6 @@ Fixed translations of Nozbe terms, used when generating `nozbe.pl.md`. Names of 
 | "Documentation" (section) | „Dokumentacja” (sekcja) |
 | "Agent" (task) | „Agent” (zadanie) |
 | Scheduled check | Zaplanowane sprawdzanie |
+| Helper | Pomocnik |
 | Director | Dyrektor |
 | Agent | Agent |

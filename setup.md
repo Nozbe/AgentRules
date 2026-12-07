@@ -32,18 +32,20 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    - **Copy them.** Fetch `nozbe.md` from the repository and paste its contents into AGENTS.md.
    - **Reference them.** Add `@nozbe.md` to AGENTS.md. I'll copy `nozbe.md` into the repository myself.
 8. **Scheduled check.** Ask me whether tasks delegated to the agent should run on their own (nozbe.md rule 5.5). If I say yes:
-   - Create a scheduled task in Claude (or the AI app I use) on this computer named "[project name]: work on tasks delegated to the agent", running every 15 minutes from 7:00 to 22:00 (cron `*/15 7-21 * * *`, in local time), with the prompt below. Fill in the repository's full path and the task's folder. If I give other hours, use those.
+   - Create a scheduled task in Claude (or the AI app I use) on this computer named "[project name]: work on tasks delegated to the agent", running every 15 minutes from 7:00 to 22:00 (cron `*/15 7-21 * * *`, in local time), with the prompt below. Fill in the repository's full path. If I give other hours, use those.
    - Add this line to the Nozbe section of AGENTS.md:
 
      ```markdown
      - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer (nozbe.md section 7).
      ```
+   - Add `.scheduled/` to the repository's `.gitignore` (create the file if needed). The lock file goes there (nozbe.md rule 7.2).
+   - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. Show me allow rules for the commands the runs need: `git pull`, `git add`, `git commit`, `git push`, removing `.scheduled/running.lock`, `date`, plus the project's build and test commands. Ask me to add them to the repository's `.claude/settings.json` (or my AI app's equivalent) myself: you can't change your own permissions.
    - Tell me that the check only runs while this computer is on and the app is open.
 
    The scheduled task's prompt:
 
    ```markdown
-   You are the agent for this repository: [repository path]. Do one scheduled run as described in nozbe.md, section 7. This scheduled task's folder: [task folder].
+   You are the agent for this repository: [repository path]. Do one scheduled run as described in nozbe.md, section 7.
    ```
 9. **Project sections (optional).** Ask me whether to add two sections to the project: "To be reviewed" and "Documentation". If I say yes, create the ones that don't exist yet.
 10. **Agent task (optional).** Ask me whether to create a task named "Agent" in the "Documentation" section, where the team writes rules for the agent as comments (nozbe.md section 6). If I say yes:
@@ -53,4 +55,19 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
       ```markdown
       - **Agent task:** [Agent](https://nozbe.app/teams/[team_id]/task_id/[task_id]) (nozbe.md section 6).
       ```
-11. **Confirm.** Tell me what you've set up.
+11. **Cheaper checks (optional).** Only if step 8 set up a scheduled check. Most checks find nothing to do, so ask me whether to run them on a cheap model and hand the work to a helper on a stronger one (nozbe.md rule 7.7). If I say yes:
+    - Ask which models to use. Suggest the cheapest for the check (for example Claude Haiku) and the strongest for the helper (for example Claude Opus).
+    - Set the scheduled task's model to the check's model and replace its prompt with the one below.
+    - Change the scheduled check line in AGENTS.md to:
+
+      ```markdown
+      - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer, on [check model], with work handed to a helper on [helper model] (nozbe.md section 7, rule 7.7).
+      ```
+    - Offer a test: delegate a task to the agent ("reply in a comment with the output of `date`"). After the next run, check that it has a plan, the reply, a pinned checklist, sits in "To be reviewed" assigned to me, and that `.scheduled/` is empty.
+
+    The scheduled task's prompt:
+
+    ```markdown
+    You are the scheduled check for this repository: [repository path]. Do one scheduled run as described in nozbe.md, section 7, and hand any work to a helper on [helper model] (rule 7.7).
+    ```
+12. **Confirm.** Tell me what you've set up.
