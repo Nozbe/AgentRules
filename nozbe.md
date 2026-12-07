@@ -10,11 +10,11 @@ These rules govern how an AI assistant works with my Nozbe account, in every rep
 ## 2. Scope
 
 1. **The team is the one in AGENTS.md.** Whenever these rules or I mention "the team" (workspace), it means the Nozbe team named in the current AGENTS.md. Work only in that team. Don't show, read or change tasks, projects or comments from other teams. If I ask for something outside it, say so plainly and ask before acting. If AGENTS.md names no team, ask which one before any Nozbe call.
-2. **Two Nozbe users: the director and the agent.** AGENTS.md defines two Nozbe users, each with their username and user ID:
+2. **Two Nozbe users: the director and the agent.** AGENTS.md defines two Nozbe users, each with their username, user ID and team member ID:
    - **The director** is me, the human. In these rules, "I", "me" and "my" mean the director.
    - **The agent** is you, the AI. In these rules, "you" means the agent.
 
-   Use these IDs to tell who wrote a comment, who a task is assigned to and who a mention is meant for. If AGENTS.md doesn't define both users, ask before any Nozbe call.
+   Use the team member IDs to tell who a task is assigned to, who wrote a comment and who a mention is meant for, and when you assign or delegate a task. The user ID is the person's account, the same in every team. If AGENTS.md doesn't define both users, ask before any Nozbe call.
 3. **One project per repository.** In a repository, "tasks" and "projects" mean that repository's Nozbe project, named in its AGENTS.md. Scope every call to that project. Don't read or change other projects unless I explicitly ask.
 4. **New tasks are yours.** Create new tasks and projects only in the team. Assign every task you create to the agent (yourself) when it's created, since you'll start working on it right away.
 5. **Always fresh data.** Fetch tasks and comments again directly from Nozbe whenever you report on them. Don't rely on lists from earlier in the conversation.
@@ -85,6 +85,8 @@ Fixed translations of Nozbe terms, used when generating `nozbe.pl.md`. Names of 
 | "Documentation" (section) | „Dokumentacja” (sekcja) |
 | "Agent" (task) | „Agent” (zadanie) |
 | Scheduled check | Zaplanowane sprawdzanie |
+| User ID | Identyfikator użytkownika |
+| Team member ID | Identyfikator członka zespołu |
 | Helper | Pomocnik |
 | Director | Dyrektor |
 | Agent | Agent |

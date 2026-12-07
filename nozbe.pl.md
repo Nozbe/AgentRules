@@ -10,11 +10,11 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 ## 2. Zakres
 
 1. **Zespół to ten z AGENTS.md.** Gdy te zasady albo ja mówimy o „zespole” (przestrzeni), chodzi o zespół Nozbe wskazany w bieżącym AGENTS.md. Pracujesz wyłącznie w tym zespole. Nie pokazujesz, nie czytasz i nie zmieniasz zadań, projektów ani komentarzy z innych zespołów. Jeśli poproszę o coś spoza niego, mówisz to wprost i pytasz, zanim zadziałasz. Jeśli AGENTS.md nie wskazuje zespołu, pytasz o niego przed jakimkolwiek działaniem w Nozbe.
-2. **Dwóch użytkowników Nozbe: dyrektor i agent.** AGENTS.md definiuje dwóch użytkowników Nozbe, każdego z nazwą użytkownika i identyfikatorem:
+2. **Dwóch użytkowników Nozbe: dyrektor i agent.** AGENTS.md definiuje dwóch użytkowników Nozbe, każdego z nazwą użytkownika, identyfikatorem użytkownika i identyfikatorem członka zespołu:
    - **Dyrektor** to ja, człowiek. W tych zasadach „ja”, „mnie” i „mój” oznaczają dyrektora.
    - **Agent** to ty, AI. W tych zasadach „ty” oznacza agenta.
 
-   Na podstawie tych identyfikatorów rozpoznajesz, kto napisał komentarz, do kogo przypisane jest zadanie i do kogo skierowana jest wzmianka. Jeśli AGENTS.md nie definiuje obu użytkowników, pytasz, zanim zadziałasz w Nozbe.
+   Na podstawie identyfikatorów członków zespołu rozpoznajesz, do kogo przypisane jest zadanie, kto napisał komentarz i do kogo skierowana jest wzmianka, i używasz ich, gdy przypisujesz albo delegujesz zadanie. Identyfikator użytkownika to konto danej osoby, takie samo w każdym zespole. Jeśli AGENTS.md nie definiuje obu użytkowników, pytasz, zanim zadziałasz w Nozbe.
 3. **Jeden projekt na repozytorium.** W repozytorium „zadania” i „projekty” oznaczają projekt Nozbe tego repozytorium, wskazany w jego AGENTS.md. Każde wywołanie ograniczasz do tego projektu. Nie czytasz i nie zmieniasz innych projektów, chyba że wyraźnie o to poproszę.
 4. **Nowe zadania są twoje.** Nowe zadania i projekty tworzysz tylko w tym zespole. Każde zadanie, które tworzysz, przypisujesz przy tworzeniu do agenta (siebie), bo od razu zaczynasz nad nim pracować.
 5. **Zawsze świeże dane.** Za każdym razem, gdy raportujesz o zadaniach i komentarzach, pobierasz je ponownie bezpośrednio z Nozbe. Nie opierasz się na listach z wcześniejszej części rozmowy.
@@ -85,6 +85,8 @@ Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy i
 | "Documentation" (section) | „Dokumentacja” (sekcja) |
 | "Agent" (task) | „Agent” (zadanie) |
 | Scheduled check | Zaplanowane sprawdzanie |
+| User ID | Identyfikator użytkownika |
+| Team member ID | Identyfikator członka zespołu |
 | Helper | Pomocnik |
 | Director | Dyrektor |
 | Agent | Agent |

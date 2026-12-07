@@ -8,11 +8,11 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 ## Steps
 
 1. **Check the connection.** Confirm that you can reach Nozbe and see which account is signed in. If you can't, stop and tell me to connect Nozbe over MCP first.
-2. **Agent.** The MCP connection must use the agent's account, not the director's. Show me the signed-in account and ask whether it's the agent. If it isn't, tell me to log out of the Nozbe desktop app, log in as the agent and refresh the MCP connection, then check again. Once I confirm the agent is signed in, take the agent's username and user ID from that account.
-3. **Team.** List the teams (workspaces) the agent belongs to and ask which one this repository works in. If there's only one, ask me to confirm it.
+2. **Agent.** The MCP connection must use the agent's account, not the director's. Show me the signed-in account and ask whether it's the agent. If it isn't, tell me to log out of the Nozbe desktop app, log in as the agent and refresh the MCP connection, then check again. Once I confirm the agent is signed in, take the agent's user ID from that account. Its team member ID comes in step 3.
+3. **Team.** List the teams (workspaces) the agent belongs to and ask which one this repository works in. If there's only one, ask me to confirm it. Once the team is chosen, take the agent's team member ID in that team from the signed-in account.
 4. **Director.** List the other members of that team and ask which one is me, the director.
 
-   For both people, note their Nozbe username (the one written after "@" in a mention) and user ID in that team. If a username isn't shown, ask me for it.
+   For both people, note their Nozbe username (the one written after "@" in a mention), their user ID (their account, the same in every team) and their team member ID in this team (Nozbe uses it for assignees and comment authors). If a username isn't shown, ask me for it.
 5. **Project.** Find the repository's name (the name of its folder). Look in the team for a project with the same name.
    - If there is one, ask me to confirm it's the project for this repository.
    - If there isn't, propose creating it. Once I agree, create a project with the repository's name in the team, visible to the entire team.
@@ -22,8 +22,8 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    ## Nozbe
 
    - Team: [team name] (ID: [team_id])
-   - Director: @[username] (ID: [user_id])
-   - Agent: @[username] (ID: [user_id])
+   - Director: @[username] (user ID: [user_id], team member ID: [team_member_id])
+   - Agent: @[username] (user ID: [user_id], team member ID: [team_member_id])
    - Project: [project name] (https://nozbe.app/teams/[team_id]/projects/[project_id])
    ```
 
