@@ -66,7 +66,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
    ```
 9. **Sekcje projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu dwie sekcje: „Do sprawdzenia” i „Dokumentacja”. Jeśli się zgodzę, tworzysz te, których jeszcze nie ma.
 10. **Zadanie Agent (opcjonalnie).** Pytasz mnie, czy utworzyć zadanie o nazwie „Agent” w sekcji „Dokumentacja”, w którym zespół zapisuje zasady dla agenta jako komentarze (sekcja 6 w nozbe.pl.md). Jeśli się zgodzę:
-    - Tworzysz zadanie w sekcji „Dokumentacja” (tworzysz sekcję, jeśli jeszcze nie istnieje). Zostawiasz je nieprzypisane (zasada 6.3 w nozbe.pl.md). Gdy zadanie zostanie utworzone, zapisujesz jego ID: AGENTS.md odwołuje się do zadania przez ID, więc link działa nawet po zmianie nazwy zadania.
+    - Tworzysz zadanie w sekcji „Dokumentacja” (tworzysz sekcję, jeśli jeszcze nie istnieje). Delegujesz je do agenta (zasada 6.3 w nozbe.pl.md). Gdy zadanie zostanie utworzone, zapisujesz jego ID: AGENTS.md odwołuje się do zadania przez ID, więc link działa nawet po zmianie nazwy zadania.
     - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md:
 
       ```markdown

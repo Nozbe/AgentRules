@@ -66,7 +66,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    ```
 9. **Project sections (optional).** Ask me whether to add two sections to the project: "To be reviewed" and "Documentation". If I say yes, create the ones that don't exist yet.
 10. **Agent task (optional).** Ask me whether to create a task named "Agent" in the "Documentation" section, where the team writes rules for the agent as comments (nozbe.md section 6). If I say yes:
-    - Create the task in the "Documentation" section (create the section if it doesn't exist yet). Leave it unassigned (nozbe.md rule 6.3). Once it's created, note its task ID: AGENTS.md refers to the task by its ID, so the link keeps working even if the task is renamed.
+    - Create the task in the "Documentation" section (create the section if it doesn't exist yet). Delegate it to the agent (nozbe.md rule 6.3). Once it's created, note its task ID: AGENTS.md refers to the task by its ID, so the link keeps working even if the task is renamed.
     - Add this line to the Nozbe section of AGENTS.md:
 
       ```markdown
