@@ -22,7 +22,7 @@ Each file has a Polish version, [`nozbe.pl.md`](nozbe.pl.md) and [`setup.pl.md`]
 5. Go to "Settings" → "Integrations" → "MCP" and enable the local MCP connection.
 6. Copy the `claude mcp add …` command that Nozbe shows there. Then open Claude Code in the folder (new or existing) where you want to work with the agent and paste the command into the chat. Claude will run it and add the Nozbe connection. Start a new chat afterwards so Claude picks it up.
 7. In that new chat, paste the prompt from [`setup.md`](setup.md) to set up your agent.
-8. From now on, you can work with your agent directly through Nozbe: delegate tasks to it and talk in comments. Good luck!
+8. From now on, you can work with your agent directly through Nozbe: delegate tasks to it and talk in comments. The agent doesn't read messages in Nozbe and ignores @all, so to get its attention, delegate a task to it or mention it by name in a comment. Good luck!
 
 Any questions? Contact me, the author of this repo: [Michael Sliwinski, CEO of Nozbe](https://michael.team/).
 

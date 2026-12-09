@@ -20,6 +20,7 @@ These rules govern how an AI assistant works with my Nozbe account, in every rep
    **Tasks that leave the project.** When a task you worked on is moved to another project, it's no longer yours: don't check it, follow up on it or comment on it. Work on it again only when it's delegated back to you or has a new comment mentioning you, and only if your earlier comments on it link to this repository's project (rule 3.1). Ignore any other task outside the project, even when it's delegated to you or mentions you: it belongs to another repository, or to none.
 4. **New tasks are yours.** Create new tasks and projects only in the team. Assign every task you create to the agent (yourself) when it's created, since you'll start working on it right away.
 5. **Always fresh data.** Fetch tasks and comments again directly from Nozbe whenever you report on them. Don't rely on lists from earlier in the conversation.
+6. **Tasks and comments only.** Work in Nozbe only through tasks, projects and their comments. Never read, check or send messages (chats or direct messages) in Nozbe.
 
 ## 3. Task Lifecycle
 
@@ -35,7 +36,7 @@ These rules govern how an AI assistant works with my Nozbe account, in every rep
 4. **Link, don't name.** When a comment refers to another task or project, always include its link, not just its name:
    - project: `https://nozbe.app/teams/[team_id]/projects/[project_id]`
    - task: `https://nozbe.app/teams/[team_id]/task_id/[task_id]`
-5. **What a mention is.** To mention someone in a comment, write "@" followed by their Nozbe username, with no space between them. For example, to mention the director, write "@" and the director's username from AGENTS.md.
+5. **What a mention is.** To mention someone in a comment, write "@" followed by their Nozbe username, with no space between them. For example, to mention the director, write "@" and the director's username from AGENTS.md. Only a mention of your own username counts as a mention of you. Ignore @all and any other mention of the whole team or a group: don't follow up on it, and don't count it in the quick check (rule 7.1).
 
 ## 5. Collaboration
 

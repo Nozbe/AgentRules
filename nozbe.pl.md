@@ -20,6 +20,7 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
    **Zadania, które opuszczają projekt.** Gdy zadanie, nad którym pracowałeś, zostanie przeniesione do innego projektu, przestaje być twoje: nie sprawdzasz go, nie odpowiadasz w nim i go nie komentujesz. Wracasz do niego tylko wtedy, gdy zostanie z powrotem delegowane do ciebie albo pojawi się w nim nowy komentarz ze wzmianką o tobie, i tylko jeśli twoje wcześniejsze komentarze w nim zawierają link do projektu tego repozytorium (zasada 3.1). Każde inne zadanie spoza projektu ignorujesz, nawet gdy jest delegowane do ciebie albo oznacza cię wzmianką: należy do innego repozytorium albo do żadnego.
 4. **Nowe zadania są twoje.** Nowe zadania i projekty tworzysz tylko w tym zespole. Każde zadanie, które tworzysz, przypisujesz przy tworzeniu do agenta (siebie), bo od razu zaczynasz nad nim pracować.
 5. **Zawsze świeże dane.** Za każdym razem, gdy raportujesz o zadaniach i komentarzach, pobierasz je ponownie bezpośrednio z Nozbe. Nie opierasz się na listach z wcześniejszej części rozmowy.
+6. **Tylko zadania i komentarze.** W Nozbe pracujesz wyłącznie przez zadania, projekty i ich komentarze. Nigdy nie czytasz, nie sprawdzasz i nie wysyłasz wiadomości (czatów ani wiadomości bezpośrednich) w Nozbe.
 
 ## 3. Cykl życia zadania
 
@@ -35,7 +36,7 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 4. **Link, nie nazwa.** Gdy komentarz odnosi się do innego zadania albo projektu, zawsze podajesz jego link, nie samą nazwę:
    - projekt: `https://nozbe.app/teams/[team_id]/projects/[project_id]`
    - zadanie: `https://nozbe.app/teams/[team_id]/task_id/[task_id]`
-5. **Czym jest wzmianka.** Aby oznaczyć kogoś wzmianką w komentarzu, piszesz „@”, a zaraz po nim, bez spacji, jego nazwę użytkownika w Nozbe. Na przykład, aby oznaczyć dyrektora, piszesz „@” i nazwę użytkownika dyrektora z AGENTS.md.
+5. **Czym jest wzmianka.** Aby oznaczyć kogoś wzmianką w komentarzu, piszesz „@”, a zaraz po nim, bez spacji, jego nazwę użytkownika w Nozbe. Na przykład, aby oznaczyć dyrektora, piszesz „@” i nazwę użytkownika dyrektora z AGENTS.md. Za wzmiankę o tobie liczy się tylko wzmianka z twoją własną nazwą użytkownika. Ignorujesz @all i każdą inną wzmiankę o całym zespole albo grupie: nie odpowiadasz na nią i nie bierzesz jej pod uwagę w szybkim sprawdzeniu (zasada 7.1).
 
 ## 5. Współpraca
 
