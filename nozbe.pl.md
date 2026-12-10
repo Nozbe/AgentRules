@@ -56,7 +56,7 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 
 Gdy AGENTS.md ustawia zaplanowane sprawdzanie (zasada 5.5), każde uruchomienie przebiega według tych kroków. Nikt go nie obserwuje: nigdy nie zatrzymujesz się, żeby pytać w czacie. Większość uruchomień nie znajduje nic do zrobienia, a każdy krok ponownie czyta cały kontekst, więc najpierw sprawdzasz Nozbe, a spokojne uruchomienie kończysz jak najszybciej.
 
-1. **Szybkie sprawdzenie.** AGENTS.md i te zasady są już wczytane: nie czytasz ich ponownie. Jeśli narzędzia Nozbe trzeba wczytać przed użyciem, w pierwszym kroku wczytujesz naraz wszystkie potrzebne. W następnym kroku równolegle pobierasz:
+1. **Szybkie sprawdzenie.** Gdy prompt zaplanowanego zadania podaje skrypt szybkiego sprawdzenia, zamiast tego uruchamiasz go (zasada 7.8). AGENTS.md i te zasady są już wczytane: nie czytasz ich ponownie. Jeśli narzędzia Nozbe trzeba wczytać przed użyciem, w pierwszym kroku wczytujesz naraz wszystkie potrzebne. W następnym kroku równolegle pobierasz:
    - otwarte zadania zespołu delegowane do ciebie;
    - komentarze ze wzmianką o tobie.
 
@@ -67,6 +67,7 @@ Gdy AGENTS.md ustawia zaplanowane sprawdzanie (zasada 5.5), każde uruchomienie 
 5. **Pracujesz dalej.** Po każdym zadaniu pobierasz zadania ponownie i od razu zaczynasz następne (zasada 5.2).
 6. **Kończysz.** Na koniec piszesz krótkie podsumowanie: zadania, nad którymi pracowałeś, commity, wszystko, czego ci odmówiono, i zadania czekające na odpowiedzi.
 7. **Tanie sprawdzanie, mocny pomocnik.** Gdy prompt zaplanowanego zadania podaje model pomocnika, samo uruchomienie wykonuje tylko krok 1 i nigdy nie wykonuje pracy. Jeśli jest praca, uruchamia jednego pomocnika (subagenta) na tym modelu i przekazuje mu: ścieżkę repozytorium; to, co znalazło szybkie sprawdzenie, z ID zadań; oraz polecenie wykonania kroków 2–6, z ponownym pobraniem na początku zadań delegowanych, komentarzy w zadaniu Agent i wzmianek (zasada 2.5) i zostawieniem tylko tych, które zostawia krok 1, oraz zakończenia każdego zadania tak, jak mówi krok 4: najpierw plan, potem przeniesienie zadania do sekcji „Do sprawdzenia” z jedną przypiętą checklistą do sprawdzenia i oddanie go, także gdy nie wymaga zmian w kodzie. Uruchomienie czeka na pomocnika i kończy się jego podsumowaniem. Nigdy nie uruchamiasz innego zaplanowanego zadania, żeby wykonało pracę: to wymaga zgody człowieka, a nikt tego nie obserwuje.
+8. **Skrypt szybkiego sprawdzenia.** Gdy prompt zaplanowanego zadania podaje skrypt szybkiego sprawdzenia (`nozbe_quick_check.py` z https://github.com/Nozbe/AgentRules), jego uruchomienie to cały krok 1: robisz to jako pierwsze wywołanie narzędzia i nie wczytujesz do tego narzędzi Nozbe. Skrypt czyta AGENTS.md i Nozbe i niczego nie zmienia. Jeśli wypisze `NO WORK` albo `NOZBE UNREACHABLE`, kończysz uruchomienie tym wierszem i nie wywołujesz żadnego innego narzędzia: bez listy zadań, bez podsumowania, bez gita, bez blokady. Jeśli wypisze `WORK`, przechodzisz do kroków 2–6 (albo do pomocnika z zasady 7.7, przekazując mu wiersze wypisane przez skrypt), zaczynając od wymienionych zadań.
 
 ## 8. Słownik
 
@@ -90,5 +91,6 @@ Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy i
 | User ID | Identyfikator użytkownika |
 | Team member ID | Identyfikator członka zespołu |
 | Helper | Pomocnik |
+| Quick-check script | Skrypt szybkiego sprawdzenia |
 | Director | Dyrektor |
 | Agent | Agent |

@@ -27,19 +27,28 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    - Project: [project name] (https://nozbe.app/teams/[team_id]/projects/[project_id])
    ```
 
+   Keep these lines exactly in this form: the quick-check script (`nozbe_quick_check.py`, step 8) reads the agent and project lines, and the Agent task line from step 10. If this template changes, change the script's patterns with it.
+
    Then make sure Claude Code reads AGENTS.md: if there's no CLAUDE.md, create one containing only `@AGENTS.md`. If CLAUDE.md exists but doesn't import AGENTS.md, add `@AGENTS.md` at its top.
 7. **Rules.** Once the Nozbe setup is done, ask me how to add the rules, `nozbe.md` from https://github.com/Nozbe/AgentRules:
    - **Copy them.** Fetch `nozbe.md` from the repository and paste its contents into AGENTS.md.
    - **Reference them.** Add `@nozbe.md` to AGENTS.md. I'll copy `nozbe.md` into the repository myself.
 8. **Scheduled check.** Ask me whether tasks delegated to the agent should run on their own (nozbe.md rule 5.5). If I say yes:
-   - Create a scheduled task in Claude (or the AI app I use) on this computer named "[project name]: work on tasks delegated to the agent", running every 15 minutes from 7:00 to 22:00 (cron `*/15 7-21 * * *`, in local time), with the prompt below. Fill in the repository's full path. If I give other hours, use those.
-   - Add this line to the Nozbe section of AGENTS.md:
+   - **Quick-check script.** Offer to install `nozbe_quick_check.py` from https://github.com/Nozbe/AgentRules. It does the quick check (nozbe.md rule 7.8) without a model, so a run with nothing to do costs less than half as much (measured in Claude Code: about 341K → 151K tokens per quiet run). It needs Python 3.9 or later. It reads the Nozbe MCP connection from Claude Code's config; for another AI app, the scheduled task sets `NOZBE_MCP_URL` and `NOZBE_MCP_HEADERS` instead (see the top of the script). If I agree, download it to a shared folder in my home folder, once per computer: it works the same with one repository or many, and if it's already there from another repository, reuse it.
+
+     ```bash
+     mkdir -p ~/.claude/scheduled-tasks && curl -fsSL https://raw.githubusercontent.com/Nozbe/AgentRules/main/nozbe_quick_check.py -o ~/.claude/scheduled-tasks/nozbe_quick_check.py
+     ```
+
+     If it's already there, compare `python3 [script path] --version` with `SCRIPT_VERSION` in the repository's copy and download it again only if it's older or prints no version (copies from before 1.0.0 don't know `--version`). Then run `python3 [script path] [repository path]` once, in this repository: it should print `NO WORK` or `WORK`. If `python3` isn't available or it prints anything else (for example `NOZBE UNREACHABLE`), tell me what it printed, don't use the script, and go on with the prompt without it. Below, `[script path]` is the script's full path (for example `/Users/[me]/.claude/scheduled-tasks/nozbe_quick_check.py`).
+   - Create a scheduled task in Claude (or the AI app I use) on this computer named "[project name]: work on tasks delegated to the agent", running every 15 minutes from 7:00 to 22:00 (cron `*/15 7-21 * * *`, in local time), with one of the prompts below: the first if the quick-check script is installed, the second otherwise. Fill in the repository's full path and the script path. If I give other hours, use those. Create it from this session, opened in the repository: the scheduled runs work in the folder of the session that creates the task, not in the path the prompt names, so that's where they read AGENTS.md and `.claude/settings.json`.
+   - Add this line to the Nozbe section of AGENTS.md (with the last sentence only if the quick-check script is installed):
 
      ```markdown
-     - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer (nozbe.md section 7).
+     - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer (nozbe.md section 7). The quick check is done by `[script path]` (rule 7.8).
      ```
    - Add `.scheduled/` to the repository's `.gitignore` (create the file if needed). The lock file goes there (nozbe.md rule 7.2).
-   - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. You can't change your own permissions, so give me a terminal command to run myself that creates the repository's `.claude/settings.json` (or my AI app's equivalent) with allow rules for the commands the runs need. Fill in the repository's full path, and add the project's build and test commands if it has any. Leave out `git push` if this repository is never pushed without my consent. If `.claude/settings.json` already exists, show me the lines to add to its `allow` list instead. Once I've run it, commit the file like any other change.
+   - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. You can't change your own permissions, so give me a terminal command to run myself that creates the repository's `.claude/settings.json` (or my AI app's equivalent) with allow rules for the commands the runs need. Fill in the repository's full path, and add the project's build and test commands if it has any. Keep `Bash(python3 [script path]:*)` only if the quick-check script is installed. Leave out `git push` if this repository is never pushed without my consent. If `.claude/settings.json` already exists, show me the lines to add to its `allow` list instead. Once I've run it, commit the file like any other change.
 
      ```bash
      mkdir -p [repository path]/.claude && cat > [repository path]/.claude/settings.json <<'EOF'
@@ -51,7 +60,8 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
            "Bash(git commit:*)",
            "Bash(git push:*)",
            "Bash(rm [repository path]/.scheduled/running.lock)",
-           "Bash(date:*)"
+           "Bash(date:*)",
+           "Bash(python3 [script path]:*)"
          ]
        }
      }
@@ -59,7 +69,20 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      ```
    - Tell me that the check only runs while this computer is on and the app is open.
 
-   The scheduled task's prompt:
+   The scheduled task's prompt, with the quick-check script:
+
+   ```markdown
+   You are the scheduled check for this repository: [repository path].
+
+   Your first tool call: run this with Bash. It does the quick check of nozbe.md rule 7.1 without loading any Nozbe tools (rule 7.8).
+
+   python3 [script path] [repository path]
+
+   - If it prints NO WORK or NOZBE UNREACHABLE: end the run right away, replying with that one line. Make no other tool call: no task list, no wrap-up, no Nozbe tools, no git, no lock.
+   - If it prints WORK: do steps 2–6 of nozbe.md section 7, starting with the tasks it printed.
+   ```
+
+   The scheduled task's prompt, without it:
 
    ```markdown
    You are the agent for this repository: [repository path]. Do one scheduled run as described in nozbe.md, section 7.
@@ -74,15 +97,28 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
       ```
 11. **Cheaper checks (optional).** Only if step 8 set up a scheduled check. Most checks find nothing to do, so ask me whether to run them on a cheap model and hand the work to a helper on a stronger one (nozbe.md rule 7.7). If I say yes:
     - Ask which models to use. Suggest the cheapest for the check (for example Claude Haiku) and the strongest for the helper (for example Claude Opus).
-    - Set the scheduled task's model to the check's model and replace its prompt with the one below.
-    - Change the scheduled check line in AGENTS.md to:
+    - Set the scheduled task's model to the check's model and replace its prompt with one of the prompts below: the first if step 8 installed the quick-check script, the second otherwise.
+    - Change the scheduled check line in AGENTS.md to (with the last sentence only if the quick-check script is installed):
 
       ```markdown
-      - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer, on [check model], with work handed to a helper on [helper model] (nozbe.md section 7, rule 7.7).
+      - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer, on [check model], with work handed to a helper on [helper model] (nozbe.md section 7, rule 7.7). The quick check is done by `[script path]` (rule 7.8).
       ```
     - Offer a test: delegate a task to the agent ("reply in a comment with the output of `date`"). After the next run, check that it has a plan, the reply, a pinned checklist, sits in "To be reviewed" assigned to me, and that `.scheduled/` is empty.
 
-    The scheduled task's prompt:
+    The scheduled task's prompt, with the quick-check script:
+
+    ```markdown
+    You are the scheduled check for this repository: [repository path].
+
+    Your first tool call: run this with Bash. It does the quick check of nozbe.md rule 7.1 without loading any Nozbe tools (rule 7.8).
+
+    python3 [script path] [repository path]
+
+    - If it prints NO WORK or NOZBE UNREACHABLE: end the run right away, replying with that one line. Make no other tool call: no task list, no wrap-up, no Nozbe tools, no git, no lock.
+    - If it prints WORK: start one helper (a subagent) on [helper model] as in nozbe.md rule 7.7, giving it the repository path and the task lines the script printed. It does steps 2–6 of section 7. Wait for it and end with its summary.
+    ```
+
+    The scheduled task's prompt, without it:
 
     ```markdown
     You are the scheduled check for this repository: [repository path]. Do one scheduled run as described in nozbe.md, section 7, and hand any work to a helper on [helper model] (rule 7.7).

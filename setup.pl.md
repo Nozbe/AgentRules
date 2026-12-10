@@ -27,19 +27,28 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
    - Projekt: [nazwa projektu] (https://nozbe.app/teams/[team_id]/projects/[project_id])
    ```
 
+   Zachowujesz dokładnie tę postać wierszy: skrypt szybkiego sprawdzenia (`nozbe_quick_check.py`, krok 8) odczytuje z nich wiersze agenta i projektu oraz wiersz zadania Agent z kroku 10. Jeśli ten szablon się zmieni, razem z nim zmieniasz wzorce w skrypcie.
+
    Potem upewniasz się, że Claude Code czyta AGENTS.md: jeśli nie ma CLAUDE.md, tworzysz go z samym `@AGENTS.md`. Jeśli CLAUDE.md istnieje, ale nie importuje AGENTS.md, dodajesz `@AGENTS.md` na jego początku.
 7. **Zasady.** Gdy konfiguracja Nozbe jest gotowa, pytasz mnie, jak dodać zasady, czyli `nozbe.pl.md` z https://github.com/Nozbe/AgentRules:
    - **Skopiować je.** Pobierasz `nozbe.pl.md` z repozytorium i wklejasz jego zawartość do AGENTS.md.
    - **Dodać odwołanie.** Dodajesz `@nozbe.pl.md` do AGENTS.md. Sam skopiuję `nozbe.pl.md` do repozytorium.
 8. **Zaplanowane sprawdzanie.** Pytasz mnie, czy zadania delegowane do agenta mają być wykonywane samodzielnie (zasada 5.5 w nozbe.pl.md). Jeśli się zgodzę:
-   - Tworzysz w Claude (albo w aplikacji AI, której używam) na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut od 7:00 do 22:00 (cron `*/15 7-21 * * *`, w czasie lokalnym), z poniższym promptem. Wpisujesz w nim pełną ścieżkę repozytorium. Jeśli podam inne godziny, używasz ich.
-   - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md:
+   - **Skrypt szybkiego sprawdzenia.** Proponujesz instalację `nozbe_quick_check.py` z https://github.com/Nozbe/AgentRules. Skrypt wykonuje szybkie sprawdzenie (zasada 7.8 w nozbe.pl.md) bez udziału modelu, więc uruchomienie, które nie ma nic do zrobienia, kosztuje mniej niż połowę (zmierzone w Claude Code: około 341 tys. → 151 tys. tokenów na spokojne uruchomienie). Wymaga Pythona 3.9 lub nowszego. Połączenie MCP z Nozbe odczytuje z konfiguracji Claude Code; w innej aplikacji AI zaplanowane zadanie ustawia zamiast tego `NOZBE_MCP_URL` i `NOZBE_MCP_HEADERS` (zobacz początek skryptu). Jeśli się zgodzę, pobierasz go do wspólnego folderu w moim folderze domowym, raz na komputer: działa tak samo z jednym repozytorium, jak i z wieloma, a jeśli już tam jest z innego repozytorium, korzystasz z niego.
+
+     ```bash
+     mkdir -p ~/.claude/scheduled-tasks && curl -fsSL https://raw.githubusercontent.com/Nozbe/AgentRules/main/nozbe_quick_check.py -o ~/.claude/scheduled-tasks/nozbe_quick_check.py
+     ```
+
+     Jeśli skrypt już tam jest, porównujesz `python3 [ścieżka skryptu] --version` z `SCRIPT_VERSION` w kopii z repozytorium i pobierasz go ponownie tylko wtedy, gdy jest starszy albo nie wypisuje wersji (kopie sprzed 1.0.0 nie znają `--version`). Potem raz uruchamiasz `python3 [ścieżka skryptu] [ścieżka repozytorium]` w tym repozytorium: powinien wypisać `NO WORK` albo `WORK`. Jeśli `python3` nie jest dostępny albo skrypt wypisze coś innego (na przykład `NOZBE UNREACHABLE`), mówisz mi, co wypisał, nie używasz skryptu i korzystasz z promptu bez niego. Poniżej `[ścieżka skryptu]` to pełna ścieżka skryptu (na przykład `/Users/[ja]/.claude/scheduled-tasks/nozbe_quick_check.py`).
+   - Tworzysz w Claude (albo w aplikacji AI, której używam) na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut od 7:00 do 22:00 (cron `*/15 7-21 * * *`, w czasie lokalnym), z jednym z poniższych promptów: pierwszym, jeśli skrypt szybkiego sprawdzenia jest zainstalowany, w przeciwnym razie drugim. Wpisujesz w nim pełną ścieżkę repozytorium i ścieżkę skryptu. Jeśli podam inne godziny, używasz ich. Tworzysz je z tej sesji, otwartej w repozytorium: zaplanowane uruchomienia pracują w folderze sesji, która utworzyła zadanie, a nie w ścieżce podanej w prompcie, więc to tam czytają AGENTS.md i `.claude/settings.json`.
+   - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md (z ostatnim zdaniem tylko wtedy, gdy skrypt szybkiego sprawdzenia jest zainstalowany):
 
      ```markdown
-     - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora (sekcja 7 w nozbe.pl.md).
+     - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora (sekcja 7 w nozbe.pl.md). Szybkie sprawdzenie wykonuje `[ścieżka skryptu]` (zasada 7.8).
      ```
    - Dodajesz `.scheduled/` do pliku `.gitignore` repozytorium (tworzysz go w razie potrzeby). Tam trafia plik blokady (zasada 7.2 w nozbe.pl.md).
-   - Uruchomienia bez nadzoru nie mogą prosić o zgodę, więc każde polecenie powłoki, którego wcześniej nie dozwolono, zostaje odrzucone. Nie możesz zmieniać własnych uprawnień, więc dajesz mi polecenie terminala do samodzielnego uruchomienia, które tworzy plik `.claude/settings.json` repozytorium (albo odpowiednik w mojej aplikacji AI) z regułami zezwoleń dla poleceń potrzebnych w uruchomieniach. Wpisujesz pełną ścieżkę repozytorium i dodajesz polecenia budowania i testów projektu, jeśli je ma. Pomijasz `git push`, jeśli tego repozytorium nigdy nie wypycha się bez mojej zgody. Jeśli plik `.claude/settings.json` już istnieje, zamiast tego pokazujesz mi wiersze do dodania do jego listy `allow`. Gdy je uruchomię, commitujesz plik jak każdą inną zmianę.
+   - Uruchomienia bez nadzoru nie mogą prosić o zgodę, więc każde polecenie powłoki, którego wcześniej nie dozwolono, zostaje odrzucone. Nie możesz zmieniać własnych uprawnień, więc dajesz mi polecenie terminala do samodzielnego uruchomienia, które tworzy plik `.claude/settings.json` repozytorium (albo odpowiednik w mojej aplikacji AI) z regułami zezwoleń dla poleceń potrzebnych w uruchomieniach. Wpisujesz pełną ścieżkę repozytorium i dodajesz polecenia budowania i testów projektu, jeśli je ma. Zostawiasz `Bash(python3 [ścieżka skryptu]:*)` tylko wtedy, gdy skrypt szybkiego sprawdzenia jest zainstalowany. Pomijasz `git push`, jeśli tego repozytorium nigdy nie wypycha się bez mojej zgody. Jeśli plik `.claude/settings.json` już istnieje, zamiast tego pokazujesz mi wiersze do dodania do jego listy `allow`. Gdy je uruchomię, commitujesz plik jak każdą inną zmianę.
 
      ```bash
      mkdir -p [ścieżka repozytorium]/.claude && cat > [ścieżka repozytorium]/.claude/settings.json <<'EOF'
@@ -51,7 +60,8 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
            "Bash(git commit:*)",
            "Bash(git push:*)",
            "Bash(rm [ścieżka repozytorium]/.scheduled/running.lock)",
-           "Bash(date:*)"
+           "Bash(date:*)",
+           "Bash(python3 [ścieżka skryptu]:*)"
          ]
        }
      }
@@ -59,7 +69,20 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
      ```
    - Mówisz mi, że sprawdzanie działa tylko wtedy, gdy ten komputer jest włączony, a aplikacja otwarta.
 
-   Prompt zaplanowanego zadania:
+   Prompt zaplanowanego zadania, ze skryptem szybkiego sprawdzenia:
+
+   ```markdown
+   Jesteś zaplanowanym sprawdzaniem tego repozytorium: [ścieżka repozytorium].
+
+   Twoje pierwsze wywołanie narzędzia: uruchom to przez Bash. To szybkie sprawdzenie z zasady 7.1 w nozbe.pl.md, bez wczytywania narzędzi Nozbe (zasada 7.8).
+
+   python3 [ścieżka skryptu] [ścieżka repozytorium]
+
+   - Jeśli wypisze NO WORK albo NOZBE UNREACHABLE: od razu zakończ uruchomienie, odpowiadając tym jednym wierszem. Nie wywołuj żadnego innego narzędzia: bez listy zadań, bez podsumowania, bez narzędzi Nozbe, bez gita, bez blokady.
+   - Jeśli wypisze WORK: wykonaj kroki 2–6 sekcji 7 w nozbe.pl.md, zaczynając od zadań, które wypisał.
+   ```
+
+   Prompt zaplanowanego zadania, bez skryptu:
 
    ```markdown
    Jesteś agentem tego repozytorium: [ścieżka repozytorium]. Wykonaj jedno zaplanowane uruchomienie zgodnie z sekcją 7 w nozbe.pl.md.
@@ -74,15 +97,28 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
       ```
 11. **Tańsze sprawdzanie (opcjonalnie).** Tylko jeśli w kroku 8 ustawiono zaplanowane sprawdzanie. Większość sprawdzeń nie znajduje nic do zrobienia, więc pytasz mnie, czy uruchamiać je na tanim modelu i przekazywać pracę pomocnikowi na mocniejszym (zasada 7.7 w nozbe.pl.md). Jeśli się zgodzę:
     - Pytasz, jakich modeli użyć. Proponujesz najtańszy do sprawdzania (na przykład Claude Haiku) i najmocniejszy dla pomocnika (na przykład Claude Opus).
-    - Ustawiasz model zaplanowanego zadania na model sprawdzania i zastępujesz jego prompt poniższym.
-    - Zmieniasz wiersz o zaplanowanym sprawdzaniu w AGENTS.md na:
+    - Ustawiasz model zaplanowanego zadania na model sprawdzania i zastępujesz jego prompt jednym z poniższych: pierwszym, jeśli w kroku 8 zainstalowano skrypt szybkiego sprawdzenia, w przeciwnym razie drugim.
+    - Zmieniasz wiersz o zaplanowanym sprawdzaniu w AGENTS.md na (z ostatnim zdaniem tylko wtedy, gdy skrypt szybkiego sprawdzenia jest zainstalowany):
 
       ```markdown
-      - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora, na [model sprawdzania], z pracą przekazywaną pomocnikowi na [model pomocnika] (sekcja 7 w nozbe.pl.md, zasada 7.7).
+      - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora, na [model sprawdzania], z pracą przekazywaną pomocnikowi na [model pomocnika] (sekcja 7 w nozbe.pl.md, zasada 7.7). Szybkie sprawdzenie wykonuje `[ścieżka skryptu]` (zasada 7.8).
       ```
     - Proponujesz test: delegujesz zadanie do agenta („odpowiedz w komentarzu wynikiem polecenia `date`”). Po następnym uruchomieniu sprawdzasz, że zadanie ma plan, odpowiedź i przypiętą checklistę, jest w sekcji „Do sprawdzenia” przypisane do mnie, a folder `.scheduled/` jest pusty.
 
-    Prompt zaplanowanego zadania:
+    Prompt zaplanowanego zadania, ze skryptem szybkiego sprawdzenia:
+
+    ```markdown
+    Jesteś zaplanowanym sprawdzaniem tego repozytorium: [ścieżka repozytorium].
+
+    Twoje pierwsze wywołanie narzędzia: uruchom to przez Bash. To szybkie sprawdzenie z zasady 7.1 w nozbe.pl.md, bez wczytywania narzędzi Nozbe (zasada 7.8).
+
+    python3 [ścieżka skryptu] [ścieżka repozytorium]
+
+    - Jeśli wypisze NO WORK albo NOZBE UNREACHABLE: od razu zakończ uruchomienie, odpowiadając tym jednym wierszem. Nie wywołuj żadnego innego narzędzia: bez listy zadań, bez podsumowania, bez narzędzi Nozbe, bez gita, bez blokady.
+    - Jeśli wypisze WORK: uruchom jednego pomocnika (subagenta) na [model pomocnika] zgodnie z zasadą 7.7 w nozbe.pl.md, przekazując mu ścieżkę repozytorium i wiersze zadań wypisane przez skrypt. Wykonuje on kroki 2–6 sekcji 7. Zaczekaj na niego i zakończ jego podsumowaniem.
+    ```
+
+    Prompt zaplanowanego zadania, bez skryptu:
 
     ```markdown
     Jesteś zaplanowanym sprawdzaniem tego repozytorium: [ścieżka repozytorium]. Wykonaj jedno zaplanowane uruchomienie zgodnie z sekcją 7 w nozbe.pl.md i przekaż ewentualną pracę pomocnikowi na [model pomocnika] (zasada 7.7).
