@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Quick check for a scheduled Nozbe agent run (nozbe.md rule 7.1), without a model.
+
+Usage: python3 nozbe_quick_check.py <repository path> [--mcp-url URL]
+       python3 nozbe_quick_check.py --version
+
+Reads the repository's AGENTS.md (the Nozbe section that setup.md step 6
+writes) and asks the local Nozbe MCP server, read-only, for:
+  - open tasks delegated to the agent in the project (except the Agent task),
+    plus tasks outside it whose agent comments link to the project (rule 2.3);
+  - comments mentioning the agent on those tasks that the agent hasn't
+    answered yet (no later comment by the agent on the same task).
+
+Prints exactly one of:
+  NO WORK
+  WORK
+  task <id>: delegated | mention in comment <id>   (one line per task)
+  NOZBE UNREACHABLE: <reason>                       (exit code 2)
+
+The MCP server comes from, in this order:
+  1. --mcp-url, or the NOZBE_MCP_URL environment variable, with headers from
+     NOZBE_MCP_HEADERS (a JSON object, e.g. {"Authorization": "Bearer ..."});
+  2. the "nozbe-local" server in Claude Code's config: ~/.claude.json for the
+     repository (local scope), the repository's .mcp.json (project scope),
+     then ~/.claude.json (user scope).
+The token is read at run time and never printed.
+
+Stdlib only, Python 3.9+. Source: https://github.com/Nozbe/AgentRules
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.request
+
+SCRIPT_VERSION = "1.0.0"
+SERVER_NAME = "nozbe-local"
+
+
+def fail(msg):
+    print(f"NOZBE UNREACHABLE: {msg}")
+    sys.exit(2)
+
+
+# These patterns must match the Nozbe section that setup.md step 6 (and
+# step 10, for the Agent task) writes, in English and in Polish
+# (setup.pl.md). Change them together with that template.
+AGENT_RE = re.compile(
+    r"^- Agent: @(\S+) \((?:user ID|identyfikator użytkownika): \w+, "
+    r"(?:team member ID|identyfikator członka zespołu): (\w+)\)", re.M)
+PROJECT_RE = re.compile(r"^- (?:Project|Projekt): .*?/projects/(\w+)\)", re.M)
+AGENT_TASK_RE = re.compile(r"^- \*\*(?:Agent task|Zadanie Agent):\*\*.*?/task_id/(\w+)\)", re.M)
+
+
+def read_setup(repo):
+    try:
+        with open(os.path.join(repo, "AGENTS.md"), encoding="utf-8") as f:
+            text = f.read()
+    except OSError as e:
+        fail(f"cannot read AGENTS.md ({e.strerror})")
+    agent, project, agent_task = AGENT_RE.search(text), PROJECT_RE.search(text), AGENT_TASK_RE.search(text)
+    if not agent or not project:
+        fail("AGENTS.md has no Nozbe agent or project (see setup.md step 6)")
+    return {
+        "username": agent.group(1),
+        "agent_id": agent.group(2),
+        "project_id": project.group(1),
+        "agent_task_id": agent_task.group(1) if agent_task else None,
+    }
+
+
+def load_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def find_server(repo, url_override):
+    """Return (url, headers). Headers from Claude Code's config are only used
+    with the URL from the same entry, so a token never goes to another URL."""
+    url = url_override or os.environ.get("NOZBE_MCP_URL")
+    if url:
+        try:
+            headers = json.loads(os.environ.get("NOZBE_MCP_HEADERS") or "{}")
+        except ValueError:
+            fail("NOZBE_MCP_HEADERS is not valid JSON")
+        if not isinstance(headers, dict):
+            fail("NOZBE_MCP_HEADERS must be a JSON object")
+        return url, headers
+    repo = os.path.abspath(repo)
+    claude = load_json(os.path.expanduser("~/.claude.json"))
+    scopes = [
+        claude.get("projects", {}).get(repo, {}).get("mcpServers", {}),
+        load_json(os.path.join(repo, ".mcp.json")).get("mcpServers", {}),
+        claude.get("mcpServers", {}),
+    ]
+    for servers in scopes:
+        srv = servers.get(SERVER_NAME) if isinstance(servers, dict) else None
+        if isinstance(srv, dict) and srv.get("url"):
+            return srv["url"], srv.get("headers") or {}
+    fail(f"no {SERVER_NAME} MCP server configured for this repository (or set NOZBE_MCP_URL)")
+
+
+class Mcp:
+    def __init__(self, url, headers):
+        self.url = url
+        self.headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+            **headers,
+        }
+        self.session = None
+        self.next_id = 1
+        self.rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
+                                "clientInfo": {"name": "nozbe-quick-check", "version": SCRIPT_VERSION}})
+        self.rpc("notifications/initialized", notify=True)
+
+    def rpc(self, method, params=None, notify=False):
+        body = {"jsonrpc": "2.0", "method": method}
+        if params is not None:
+            body["params"] = params
+        if not notify:
+            body["id"] = self.next_id
+            self.next_id += 1
+        headers = dict(self.headers)
+        if self.session:
+            headers["Mcp-Session-Id"] = self.session
+        try:
+            req = urllib.request.Request(self.url, json.dumps(body).encode(), headers)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                self.session = r.headers.get("Mcp-Session-Id") or self.session
+                text = r.read().decode()
+        except Exception as e:  # bad URL, connection refused, timeout, HTTP error
+            fail(f"{type(e).__name__}: {e}")
+        if notify:
+            return None
+        if not text.lstrip().startswith("{"):  # SSE: take the last data line
+            data = [line[5:] for line in text.splitlines() if line.startswith("data:")]
+            text = data[-1] if data else ""
+        try:
+            msg = json.loads(text)
+        except ValueError:
+            fail(f"{method}: unexpected response from the MCP server")
+        if "error" in msg:
+            fail(f"{method}: {msg['error'].get('message')}")
+        return msg["result"]
+
+    def call(self, tool, optional=False, **args):
+        res = self.rpc("tools/call", {"name": tool, "arguments": args})
+        if res.get("isError"):
+            if optional:
+                return None
+            fail(f"{tool}: {res['content'][0].get('text', '')[:200]}")
+        return json.loads(res["content"][0]["text"])
+
+
+def main():
+    p = argparse.ArgumentParser(
+        description="Quick check for a scheduled Nozbe agent run (nozbe.md rule 7.1).")
+    p.add_argument("repo", nargs="?", help="path to the repository with the Nozbe section in AGENTS.md")
+    p.add_argument("--mcp-url", help="Nozbe MCP server URL (default: NOZBE_MCP_URL or Claude Code's config)")
+    p.add_argument("--version", action="version", version=f"nozbe_quick_check {SCRIPT_VERSION}")
+    a = p.parse_args()
+    if not a.repo:
+        p.error("the repository path is required")
+
+    s = read_setup(a.repo)
+    mcp = Mcp(*find_server(a.repo, a.mcp_url))
+    agent, project, agent_task = s["agent_id"], s["project_id"], s["agent_task_id"]
+    project_link = f"/projects/{project}"
+    task_cache, agent_comments = {}, {}
+
+    def task(tid):
+        if tid not in task_cache:
+            # A task we can't read (another team, deleted) is not ours.
+            task_cache[tid] = mcp.call("get_task", optional=True, task_id=tid) or {"id": tid}
+        return task_cache[tid]
+
+    def comments_by_agent(tid):
+        if tid not in agent_comments:
+            agent_comments[tid] = mcp.call("get_comments", task_id=tid, author_id=agent, limit=100)["comments"]
+        return agent_comments[tid]
+
+    def ours(t):
+        """In the project, or outside it but linked to it by the agent (rule 2.3)."""
+        if t["id"] == agent_task:
+            return False
+        if t.get("project_id") == project:
+            return True
+        return any(project_link in (c.get("body") or "") for c in comments_by_agent(t["id"]))
+
+    work = {}
+    for t in mcp.call("get_tasks", responsible_id=agent, limit=1000)["tasks"]:
+        task_cache[t["id"]] = t
+        if ours(t):
+            work.setdefault(t["id"], []).append("delegated")
+
+    # Nozbe stores a mention as plain "@Name" text; @all and groups never match.
+    mention = re.compile(rf"@{re.escape(s['username'])}(?![\w.-])", re.I)
+    for c in mcp.call("get_comments", query=f"@{s['username']}", limit=200)["comments"]:
+        if c.get("author_id") == agent or not mention.search(c.get("body") or ""):
+            continue
+        tid = c["task_id"]
+        if tid == agent_task or not ours(task(tid)):
+            continue
+        answered = any(a["created_at"] > c["created_at"] for a in comments_by_agent(tid))
+        if not answered:
+            work.setdefault(tid, []).append(f"mention in comment {c['id']}")
+
+    if not work:
+        print("NO WORK")
+        return
+    print("WORK")
+    for tid, why in work.items():
+        print(f"task {tid}: {', '.join(why)}")
+
+
+if __name__ == "__main__":
+    main()

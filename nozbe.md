@@ -56,7 +56,7 @@ These rules govern how an AI assistant works with my Nozbe account, in every rep
 
 When AGENTS.md sets up a scheduled check (rule 5.5), each run follows these steps. Nobody is watching: never stop to ask in chat. Most runs find nothing to do, and every step re-reads the whole context, so check Nozbe first and keep a quiet run as short as possible.
 
-1. **Quick check.** AGENTS.md and these rules are already loaded: don't read them again. If your Nozbe tools have to be loaded before use, load all the ones you need at once, in your first step. In the next step, make these calls in parallel:
+1. **Quick check.** When the scheduled task's prompt names the quick-check script, run it instead (rule 7.8). AGENTS.md and these rules are already loaded: don't read them again. If your Nozbe tools have to be loaded before use, load all the ones you need at once, in your first step. In the next step, make these calls in parallel:
    - the team's open tasks delegated to you;
    - comments that mention you.
 
@@ -67,6 +67,7 @@ When AGENTS.md sets up a scheduled check (rule 5.5), each run follows these step
 5. **Keep going.** After each task, fetch the tasks again and start on the next one right away (rule 5.2).
 6. **Finish.** End with a short summary: the tasks you worked on, the commits, anything that was denied, and the tasks waiting for answers.
 7. **Cheap check, strong helper.** When the scheduled task's prompt names a helper model, the run itself only does step 1 and never does the work. If there is work, it starts one helper (a subagent) on that model and tells it: the repository's path; what the quick check found, with task IDs; and to do steps 2–6, fetching the delegated tasks, the Agent task's comments and mentions again first (rule 2.5) and keeping only those step 1 keeps, and finishing each task as step 4 says: post the plan first, then move the task to "To be reviewed" with one pinned review checklist and hand it back, even when it needs no code changes. The run waits for the helper and ends with its summary. Never start another scheduled task to do the work: that needs a person's approval, and nobody is watching.
+8. **Quick-check script.** When the scheduled task's prompt names the quick-check script (`nozbe_quick_check.py` from https://github.com/Nozbe/AgentRules), running it is the whole of step 1: make it your first tool call, and load no Nozbe tools for it. It reads AGENTS.md and Nozbe and changes nothing. If it prints `NO WORK` or `NOZBE UNREACHABLE`, end the run with that line and make no other tool call: no task list, no wrap-up, no git, no lock. If it prints `WORK`, go on with steps 2–6 (or rule 7.7's helper, giving it the lines the script printed) for the listed tasks only.
 
 ## 8. Glossary
 
@@ -90,5 +91,6 @@ Fixed translations of Nozbe terms, used when generating `nozbe.pl.md`. Names of 
 | User ID | Identyfikator użytkownika |
 | Team member ID | Identyfikator członka zespołu |
 | Helper | Pomocnik |
+| Quick-check script | Skrypt szybkiego sprawdzenia |
 | Director | Dyrektor |
 | Agent | Agent |

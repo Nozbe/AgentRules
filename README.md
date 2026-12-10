@@ -10,8 +10,9 @@ A set of rules for working with AI agents in Nozbe over a local MCP connection.
 
 - [`nozbe.md`](nozbe.md): the rules for how an AI agent works in Nozbe — which team and project it works in, how it handles tasks and comments, and how it collaborates with people.
 - [`setup.md`](setup.md): a prompt for the initial setup of a repository. It checks the Nozbe connection, asks for the team, the director, the agent and the project, and adds them and the rules to the repository's AGENTS.md (which CLAUDE.md imports, so it works with Claude Code and other AI agents). It can also set up a check every 15 minutes, so the agent picks up delegated tasks on its own.
+- [`nozbe_quick_check.py`](nozbe_quick_check.py): an optional script for that scheduled check. It asks Nozbe whether anything is delegated to the agent or mentions it, and prints `NO WORK`, `WORK` with the task IDs, or `NOZBE UNREACHABLE`, without a model. Most checks find nothing to do, so this more than halves their cost (in Claude Code, a quiet run went from about 341K to 151K tokens). Python 3.9+, standard library only; `setup.md` installs it.
 
-Each file has a Polish version, [`nozbe.pl.md`](nozbe.pl.md) and [`setup.pl.md`](setup.pl.md), translated automatically from the English one.
+Both Markdown files have a Polish version, [`nozbe.pl.md`](nozbe.pl.md) and [`setup.pl.md`](setup.pl.md), translated automatically from the English one. The script is in English only.
 
 ## How to work with a teammate in Nozbe who is an… AI agent?
 
