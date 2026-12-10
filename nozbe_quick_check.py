@@ -59,6 +59,11 @@ def read_setup(repo):
             text = f.read()
     except OSError as e:
         fail(f"cannot read AGENTS.md ({e.strerror})")
+    # Read only the "## Nozbe" section, so other lines in AGENTS.md (or the
+    # rules pasted after it) can't be mistaken for the setup.
+    section = re.search(r"^## Nozbe[ \t]*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if section:
+        text = section.group(1)
     agent, project, agent_task = AGENT_RE.search(text), PROJECT_RE.search(text), AGENT_TASK_RE.search(text)
     if not agent or not project:
         fail("AGENTS.md has no Nozbe agent or project (see setup.md step 6)")

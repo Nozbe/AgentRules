@@ -40,7 +40,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
      mkdir -p ~/.claude/scheduled-tasks && curl -fsSL https://raw.githubusercontent.com/Nozbe/AgentRules/main/nozbe_quick_check.py -o ~/.claude/scheduled-tasks/nozbe_quick_check.py
      ```
 
-     Jeśli skrypt już tam jest, porównujesz `python3 [ścieżka skryptu] --version` z `SCRIPT_VERSION` w kopii z repozytorium i pobierasz go ponownie tylko wtedy, gdy jest starszy. Potem raz uruchamiasz `python3 [ścieżka skryptu] [ścieżka repozytorium]`: powinien wypisać `NO WORK` albo `WORK`. Poniżej `[ścieżka skryptu]` to pełna ścieżka skryptu (na przykład `/Users/[ja]/.claude/scheduled-tasks/nozbe_quick_check.py`).
+     Jeśli skrypt już tam jest, porównujesz `python3 [ścieżka skryptu] --version` z `SCRIPT_VERSION` w kopii z repozytorium i pobierasz go ponownie tylko wtedy, gdy jest starszy. Potem raz uruchamiasz `python3 [ścieżka skryptu] [ścieżka repozytorium]` w tym repozytorium: powinien wypisać `NO WORK` albo `WORK`. Jeśli `python3` nie jest dostępny albo skrypt wypisze coś innego (na przykład `NOZBE UNREACHABLE`), mówisz mi, co wypisał, nie używasz skryptu i korzystasz z promptu bez niego. Poniżej `[ścieżka skryptu]` to pełna ścieżka skryptu (na przykład `/Users/[ja]/.claude/scheduled-tasks/nozbe_quick_check.py`).
    - Tworzysz w Claude (albo w aplikacji AI, której używam) na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut od 7:00 do 22:00 (cron `*/15 7-21 * * *`, w czasie lokalnym), z jednym z poniższych promptów: pierwszym, jeśli skrypt szybkiego sprawdzenia jest zainstalowany, w przeciwnym razie drugim. Wpisujesz w nim pełną ścieżkę repozytorium i ścieżkę skryptu. Jeśli podam inne godziny, używasz ich.
    - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md (z ostatnim zdaniem tylko wtedy, gdy skrypt szybkiego sprawdzenia jest zainstalowany):
 
@@ -79,7 +79,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
    python3 [ścieżka skryptu] [ścieżka repozytorium]
 
    - Jeśli wypisze NO WORK albo NOZBE UNREACHABLE: od razu zakończ uruchomienie, odpowiadając tym jednym wierszem. Nie wywołuj żadnego innego narzędzia: bez listy zadań, bez podsumowania, bez narzędzi Nozbe, bez gita, bez blokady.
-   - Jeśli wypisze WORK: wykonaj kroki 2–6 sekcji 7 w nozbe.pl.md tylko dla zadań, które wypisał.
+   - Jeśli wypisze WORK: wykonaj kroki 2–6 sekcji 7 w nozbe.pl.md, zaczynając od zadań, które wypisał.
    ```
 
    Prompt zaplanowanego zadania, bez skryptu:

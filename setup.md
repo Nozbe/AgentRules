@@ -40,7 +40,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      mkdir -p ~/.claude/scheduled-tasks && curl -fsSL https://raw.githubusercontent.com/Nozbe/AgentRules/main/nozbe_quick_check.py -o ~/.claude/scheduled-tasks/nozbe_quick_check.py
      ```
 
-     If it's already there, compare `python3 [script path] --version` with `SCRIPT_VERSION` in the repository's copy and download it again only if it's older. Then run `python3 [script path] [repository path]` once: it should print `NO WORK` or `WORK`. Below, `[script path]` is the script's full path (for example `/Users/[me]/.claude/scheduled-tasks/nozbe_quick_check.py`).
+     If it's already there, compare `python3 [script path] --version` with `SCRIPT_VERSION` in the repository's copy and download it again only if it's older. Then run `python3 [script path] [repository path]` once, in this repository: it should print `NO WORK` or `WORK`. If `python3` isn't available or it prints anything else (for example `NOZBE UNREACHABLE`), tell me what it printed, don't use the script, and go on with the prompt without it. Below, `[script path]` is the script's full path (for example `/Users/[me]/.claude/scheduled-tasks/nozbe_quick_check.py`).
    - Create a scheduled task in Claude (or the AI app I use) on this computer named "[project name]: work on tasks delegated to the agent", running every 15 minutes from 7:00 to 22:00 (cron `*/15 7-21 * * *`, in local time), with one of the prompts below: the first if the quick-check script is installed, the second otherwise. Fill in the repository's full path and the script path. If I give other hours, use those.
    - Add this line to the Nozbe section of AGENTS.md (with the last sentence only if the quick-check script is installed):
 
@@ -79,7 +79,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    python3 [script path] [repository path]
 
    - If it prints NO WORK or NOZBE UNREACHABLE: end the run right away, replying with that one line. Make no other tool call: no task list, no wrap-up, no Nozbe tools, no git, no lock.
-   - If it prints WORK: do steps 2–6 of nozbe.md section 7 for the tasks it printed only.
+   - If it prints WORK: do steps 2–6 of nozbe.md section 7, starting with the tasks it printed.
    ```
 
    The scheduled task's prompt, without it:
