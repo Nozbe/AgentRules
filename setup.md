@@ -69,6 +69,8 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      ```
    - Tell me that the check only runs while this computer is on and the app is open.
 
+   Claude starts each scheduled run with a note to take write actions only when the task file asks for them, and to report instead when in doubt. So both prompts end by naming those actions: without that line, runs held back pushes and build uploads that the repository's rules called for, and passed those limits on to their helpers.
+
    The scheduled task's prompt, with the quick-check script:
 
    ```markdown
@@ -80,12 +82,16 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 
    - If it prints NO WORK or NOZBE UNREACHABLE: end the run right away, replying with that one line. Make no other tool call: no task list, no wrap-up, no Nozbe tools, no git, no lock.
    - If it prints WORK: do steps 2–6 of nozbe.md section 7, starting with the tasks it printed.
+
+   This task file asks for every write action the repository's rules call for: Nozbe comments and task changes, commits, pushes, and anything else AGENTS.md or CLAUDE.md requires, such as builds or uploads. Follow those rules in full and add no limits of your own (nozbe.md rule 7.9).
    ```
 
    The scheduled task's prompt, without it:
 
    ```markdown
    You are the agent for this repository: [repository path]. Do one scheduled run as described in nozbe.md, section 7.
+
+   This task file asks for every write action the repository's rules call for: Nozbe comments and task changes, commits, pushes, and anything else AGENTS.md or CLAUDE.md requires, such as builds or uploads. Follow those rules in full and add no limits of your own (nozbe.md rule 7.9).
    ```
 9. **Project sections (optional).** Ask me whether to add two sections to the project: "To be reviewed" and "Documentation". If I say yes, create the ones that don't exist yet.
 10. **Agent task (optional).** Ask me whether to create a task named "Agent" in the "Documentation" section, where the team writes rules for the agent as comments (nozbe.md section 6). If I say yes:
@@ -103,7 +109,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
       ```markdown
       - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer, on [check model], with work handed to a helper on [helper model] (nozbe.md section 7, rule 7.7). The quick check is done by `[script path]` (rule 7.8).
       ```
-    - Offer a test: delegate a task to the agent ("reply in a comment with the output of `date`"). After the next run, check that it has a plan, the reply, a pinned checklist, sits in "To be reviewed" assigned to me, and that `.scheduled/` is empty.
+    - Offer a test: delegate a task to the agent ("reply in a comment with the output of `date`"). After the next run, check that it has a plan, the reply, a pinned checklist, sits in "To be reviewed" assigned to me, and that `.scheduled/` is empty. Then delegate a task that needs a small commit, and check that it was committed and pushed as the repository's rules say, and that the run's brief to the helper holds the brief from the prompt below, word for word, with nothing added.
 
     The scheduled task's prompt, with the quick-check script:
 
@@ -116,11 +122,17 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 
     - If it prints NO WORK or NOZBE UNREACHABLE: end the run right away, replying with that one line. Make no other tool call: no task list, no wrap-up, no Nozbe tools, no git, no lock.
     - If it prints WORK: start one helper (a subagent) on [helper model] as in nozbe.md rule 7.7, giving it the repository path and the task lines the script printed. It does steps 2–6 of section 7. Wait for it and end with its summary.
+
+    What to tell the helper (copy this paragraph into its brief word for word, and add no limits, restrictions or "don't" rules of your own):
+    "Follow every rule in the repository's AGENTS.md and CLAUDE.md (and the nozbe.md they include) exactly as written, including committing, pushing, and any builds or uploads they call for. They are your go-ahead for those actions (nozbe.md rule 7.9)."
     ```
 
     The scheduled task's prompt, without it:
 
     ```markdown
     You are the scheduled check for this repository: [repository path]. Do one scheduled run as described in nozbe.md, section 7, and hand any work to a helper on [helper model] (rule 7.7).
+
+    What to tell the helper (copy this paragraph into its brief word for word, and add no limits, restrictions or "don't" rules of your own):
+    "Follow every rule in the repository's AGENTS.md and CLAUDE.md (and the nozbe.md they include) exactly as written, including committing, pushing, and any builds or uploads they call for. They are your go-ahead for those actions (nozbe.md rule 7.9)."
     ```
 12. **Confirm.** Tell me what you've set up.

@@ -69,6 +69,8 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
      ```
    - Mówisz mi, że sprawdzanie działa tylko wtedy, gdy ten komputer jest włączony, a aplikacja otwarta.
 
+   Claude zaczyna każde zaplanowane uruchomienie od uwagi, żeby działania zapisujące podejmować tylko wtedy, gdy plik zadania o nie prosi, a w razie wątpliwości tylko zdać raport. Dlatego oba prompty kończą się wymienieniem tych działań: bez tego wiersza uruchomienia wstrzymywały pushe i uploady buildów, których wymagały zasady repozytorium, i przekazywały te ograniczenia swoim pomocnikom.
+
    Prompt zaplanowanego zadania, ze skryptem szybkiego sprawdzenia:
 
    ```markdown
@@ -80,12 +82,16 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 
    - Jeśli wypisze NO WORK albo NOZBE UNREACHABLE: od razu zakończ uruchomienie, odpowiadając tym jednym wierszem. Nie wywołuj żadnego innego narzędzia: bez listy zadań, bez podsumowania, bez narzędzi Nozbe, bez gita, bez blokady.
    - Jeśli wypisze WORK: wykonaj kroki 2–6 sekcji 7 w nozbe.pl.md, zaczynając od zadań, które wypisał.
+
+   To zadanie prosi o każde działanie zapisujące, którego wymagają zasady repozytorium: komentarze i zmiany zadań w Nozbe, commity, pushe i wszystko inne, czego wymaga AGENTS.md albo CLAUDE.md, na przykład buildy albo uploady. Przestrzegaj tych zasad w całości i nie dodawaj własnych ograniczeń (zasada 7.9 w nozbe.pl.md).
    ```
 
    Prompt zaplanowanego zadania, bez skryptu:
 
    ```markdown
    Jesteś agentem tego repozytorium: [ścieżka repozytorium]. Wykonaj jedno zaplanowane uruchomienie zgodnie z sekcją 7 w nozbe.pl.md.
+
+   To zadanie prosi o każde działanie zapisujące, którego wymagają zasady repozytorium: komentarze i zmiany zadań w Nozbe, commity, pushe i wszystko inne, czego wymaga AGENTS.md albo CLAUDE.md, na przykład buildy albo uploady. Przestrzegaj tych zasad w całości i nie dodawaj własnych ograniczeń (zasada 7.9 w nozbe.pl.md).
    ```
 9. **Sekcje projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu dwie sekcje: „Do sprawdzenia” i „Dokumentacja”. Jeśli się zgodzę, tworzysz te, których jeszcze nie ma.
 10. **Zadanie Agent (opcjonalnie).** Pytasz mnie, czy utworzyć zadanie o nazwie „Agent” w sekcji „Dokumentacja”, w którym zespół zapisuje zasady dla agenta jako komentarze (sekcja 6 w nozbe.pl.md). Jeśli się zgodzę:
@@ -103,7 +109,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
       ```markdown
       - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora, na [model sprawdzania], z pracą przekazywaną pomocnikowi na [model pomocnika] (sekcja 7 w nozbe.pl.md, zasada 7.7). Szybkie sprawdzenie wykonuje `[ścieżka skryptu]` (zasada 7.8).
       ```
-    - Proponujesz test: delegujesz zadanie do agenta („odpowiedz w komentarzu wynikiem polecenia `date`”). Po następnym uruchomieniu sprawdzasz, że zadanie ma plan, odpowiedź i przypiętą checklistę, jest w sekcji „Do sprawdzenia” przypisane do mnie, a folder `.scheduled/` jest pusty.
+    - Proponujesz test: delegujesz zadanie do agenta („odpowiedz w komentarzu wynikiem polecenia `date`”). Po następnym uruchomieniu sprawdzasz, że zadanie ma plan, odpowiedź i przypiętą checklistę, jest w sekcji „Do sprawdzenia” przypisane do mnie, a folder `.scheduled/` jest pusty. Potem delegujesz zadanie, które wymaga małego commita, i sprawdzasz, że został zrobiony commit i push zgodnie z zasadami repozytorium, a polecenie uruchomienia dla pomocnika zawiera polecenie z promptu poniżej, słowo w słowo, bez dodatków.
 
     Prompt zaplanowanego zadania, ze skryptem szybkiego sprawdzenia:
 
@@ -116,11 +122,17 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 
     - Jeśli wypisze NO WORK albo NOZBE UNREACHABLE: od razu zakończ uruchomienie, odpowiadając tym jednym wierszem. Nie wywołuj żadnego innego narzędzia: bez listy zadań, bez podsumowania, bez narzędzi Nozbe, bez gita, bez blokady.
     - Jeśli wypisze WORK: uruchom jednego pomocnika (subagenta) na [model pomocnika] zgodnie z zasadą 7.7 w nozbe.pl.md, przekazując mu ścieżkę repozytorium i wiersze zadań wypisane przez skrypt. Wykonuje on kroki 2–6 sekcji 7. Zaczekaj na niego i zakończ jego podsumowaniem.
+
+    Co przekazać pomocnikowi (skopiuj ten akapit do jego polecenia słowo w słowo i nie dodawaj własnych ograniczeń, zakazów ani reguł „nie rób”):
+    „Przestrzegaj wszystkich zasad z AGENTS.md i CLAUDE.md repozytorium (i z dołączonego do nich nozbe.pl.md) dokładnie tak, jak są zapisane, łącznie z commitami, pushami i wszystkimi buildami albo uploadami, których wymagają. Są one twoją zgodą na te działania (zasada 7.9 w nozbe.pl.md).”
     ```
 
     Prompt zaplanowanego zadania, bez skryptu:
 
     ```markdown
     Jesteś zaplanowanym sprawdzaniem tego repozytorium: [ścieżka repozytorium]. Wykonaj jedno zaplanowane uruchomienie zgodnie z sekcją 7 w nozbe.pl.md i przekaż ewentualną pracę pomocnikowi na [model pomocnika] (zasada 7.7).
+
+    Co przekazać pomocnikowi (skopiuj ten akapit do jego polecenia słowo w słowo i nie dodawaj własnych ograniczeń, zakazów ani reguł „nie rób”):
+    „Przestrzegaj wszystkich zasad z AGENTS.md i CLAUDE.md repozytorium (i z dołączonego do nich nozbe.pl.md) dokładnie tak, jak są zapisane, łącznie z commitami, pushami i wszystkimi buildami albo uploadami, których wymagają. Są one twoją zgodą na te działania (zasada 7.9 w nozbe.pl.md).”
     ```
 12. **Potwierdzasz.** Mówisz mi, co zostało skonfigurowane.
