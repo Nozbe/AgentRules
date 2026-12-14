@@ -48,7 +48,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
      - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora (sekcja 7 w nozbe.pl.md). Szybkie sprawdzenie wykonuje `[ścieżka skryptu]` (zasada 7.8).
      ```
    - Dodajesz `.scheduled/` do pliku `.gitignore` repozytorium (tworzysz go w razie potrzeby). Tam trafia plik blokady (zasada 7.2 w nozbe.pl.md).
-   - Uruchomienia bez nadzoru nie mogą prosić o zgodę, więc każde polecenie powłoki, którego wcześniej nie dozwolono, zostaje odrzucone. Nie możesz zmieniać własnych uprawnień, więc dajesz mi polecenie terminala do samodzielnego uruchomienia, które tworzy plik `.claude/settings.json` repozytorium (albo odpowiednik w mojej aplikacji AI) z regułami zezwoleń dla poleceń potrzebnych w uruchomieniach. Wpisujesz pełną ścieżkę repozytorium i dodajesz polecenia budowania i testów projektu, jeśli je ma. Zostawiasz `Bash(python3 [ścieżka skryptu]:*)` tylko wtedy, gdy skrypt szybkiego sprawdzenia jest zainstalowany. Pomijasz `git push`, jeśli tego repozytorium nigdy nie wypycha się bez mojej zgody. Jeśli plik `.claude/settings.json` już istnieje, zamiast tego pokazujesz mi wiersze do dodania do jego listy `allow`. Gdy je uruchomię, commitujesz plik jak każdą inną zmianę.
+   - Uruchomienia bez nadzoru nie mogą prosić o zgodę, więc każde polecenie powłoki, którego wcześniej nie dozwolono, zostaje odrzucone. Nie możesz zmieniać własnych uprawnień, więc dajesz mi polecenie terminala do samodzielnego uruchomienia, które tworzy plik `.claude/settings.json` repozytorium (albo odpowiednik w mojej aplikacji AI) z regułami zezwoleń dla poleceń potrzebnych w uruchomieniach. Wpisujesz pełną ścieżkę repozytorium i dodajesz polecenia budowania, testów i uploadów projektu oraz wszystkie inne polecenia, których wymagają jego zasady (zasada 7.9 w nozbe.pl.md), jeśli je ma. Zostawiasz `Bash(python3 [ścieżka skryptu]:*)` tylko wtedy, gdy skrypt szybkiego sprawdzenia jest zainstalowany. Pomijasz `git push`, jeśli tego repozytorium nigdy nie wypycha się bez mojej zgody. Jeśli plik `.claude/settings.json` już istnieje, zamiast tego pokazujesz mi wiersze do dodania do jego listy `allow`. Gdy je uruchomię, commitujesz plik jak każdą inną zmianę.
 
      ```bash
      mkdir -p [ścieżka repozytorium]/.claude && cat > [ścieżka repozytorium]/.claude/settings.json <<'EOF'
@@ -69,7 +69,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
      ```
    - Mówisz mi, że sprawdzanie działa tylko wtedy, gdy ten komputer jest włączony, a aplikacja otwarta.
 
-   Claude zaczyna każde zaplanowane uruchomienie od uwagi, żeby działania zapisujące podejmować tylko wtedy, gdy plik zadania o nie prosi, a w razie wątpliwości tylko zdać raport. Dlatego oba prompty kończą się wymienieniem tych działań: bez tego wiersza uruchomienia wstrzymywały pushe i uploady buildów, których wymagały zasady repozytorium, i przekazywały te ograniczenia swoim pomocnikom.
+   Claude zaczyna każde zaplanowane uruchomienie od uwagi, żeby działania zapisujące podejmować tylko wtedy, gdy plik zadania o nie prosi, a w razie wątpliwości tylko zdać raport. Dlatego każdy prompt zaplanowanego zadania (tu i w kroku 11) kończy się wymienieniem tych działań: bez tego wiersza uruchomienia wstrzymywały pushe i uploady buildów, których wymagały zasady repozytorium, i przekazywały te ograniczenia swoim pomocnikom.
 
    Prompt zaplanowanego zadania, ze skryptem szybkiego sprawdzenia:
 
@@ -125,6 +125,8 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 
     Co przekazać pomocnikowi (skopiuj ten akapit do jego polecenia słowo w słowo i nie dodawaj własnych ograniczeń, zakazów ani reguł „nie rób”):
     „Przestrzegaj wszystkich zasad z AGENTS.md i CLAUDE.md repozytorium (i z dołączonego do nich nozbe.pl.md) dokładnie tak, jak są zapisane, łącznie z commitami, pushami i wszystkimi buildami albo uploadami, których wymagają. Są one twoją zgodą na te działania (zasada 7.9 w nozbe.pl.md).”
+
+    To zadanie prosi o każde działanie zapisujące, którego wymagają zasady repozytorium: komentarze i zmiany zadań w Nozbe, commity, pushe i wszystko inne, czego wymaga AGENTS.md albo CLAUDE.md, na przykład buildy albo uploady. Przestrzegaj tych zasad w całości i nie dodawaj własnych ograniczeń (zasada 7.9 w nozbe.pl.md).
     ```
 
     Prompt zaplanowanego zadania, bez skryptu:
@@ -134,5 +136,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 
     Co przekazać pomocnikowi (skopiuj ten akapit do jego polecenia słowo w słowo i nie dodawaj własnych ograniczeń, zakazów ani reguł „nie rób”):
     „Przestrzegaj wszystkich zasad z AGENTS.md i CLAUDE.md repozytorium (i z dołączonego do nich nozbe.pl.md) dokładnie tak, jak są zapisane, łącznie z commitami, pushami i wszystkimi buildami albo uploadami, których wymagają. Są one twoją zgodą na te działania (zasada 7.9 w nozbe.pl.md).”
+
+    To zadanie prosi o każde działanie zapisujące, którego wymagają zasady repozytorium: komentarze i zmiany zadań w Nozbe, commity, pushe i wszystko inne, czego wymaga AGENTS.md albo CLAUDE.md, na przykład buildy albo uploady. Przestrzegaj tych zasad w całości i nie dodawaj własnych ograniczeń (zasada 7.9 w nozbe.pl.md).
     ```
 12. **Potwierdzasz.** Mówisz mi, co zostało skonfigurowane.

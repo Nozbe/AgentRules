@@ -48,7 +48,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer (nozbe.md section 7). The quick check is done by `[script path]` (rule 7.8).
      ```
    - Add `.scheduled/` to the repository's `.gitignore` (create the file if needed). The lock file goes there (nozbe.md rule 7.2).
-   - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. You can't change your own permissions, so give me a terminal command to run myself that creates the repository's `.claude/settings.json` (or my AI app's equivalent) with allow rules for the commands the runs need. Fill in the repository's full path, and add the project's build and test commands if it has any. Keep `Bash(python3 [script path]:*)` only if the quick-check script is installed. Leave out `git push` if this repository is never pushed without my consent. If `.claude/settings.json` already exists, show me the lines to add to its `allow` list instead. Once I've run it, commit the file like any other change.
+   - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. You can't change your own permissions, so give me a terminal command to run myself that creates the repository's `.claude/settings.json` (or my AI app's equivalent) with allow rules for the commands the runs need. Fill in the repository's full path, and add the project's build, test and upload commands, and any other commands its rules call for (rule 7.9), if it has any. Keep `Bash(python3 [script path]:*)` only if the quick-check script is installed. Leave out `git push` if this repository is never pushed without my consent. If `.claude/settings.json` already exists, show me the lines to add to its `allow` list instead. Once I've run it, commit the file like any other change.
 
      ```bash
      mkdir -p [repository path]/.claude && cat > [repository path]/.claude/settings.json <<'EOF'
@@ -69,7 +69,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      ```
    - Tell me that the check only runs while this computer is on and the app is open.
 
-   Claude starts each scheduled run with a note to take write actions only when the task file asks for them, and to report instead when in doubt. So both prompts end by naming those actions: without that line, runs held back pushes and build uploads that the repository's rules called for, and passed those limits on to their helpers.
+   Claude starts each scheduled run with a note to take write actions only when the task file asks for them, and to report instead when in doubt. So every scheduled prompt (here and in step 11) ends by naming those actions: without that line, runs held back pushes and build uploads that the repository's rules called for, and passed those limits on to their helpers.
 
    The scheduled task's prompt, with the quick-check script:
 
@@ -125,6 +125,8 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 
     What to tell the helper (copy this paragraph into its brief word for word, and add no limits, restrictions or "don't" rules of your own):
     "Follow every rule in the repository's AGENTS.md and CLAUDE.md (and the nozbe.md they include) exactly as written, including committing, pushing, and any builds or uploads they call for. They are your go-ahead for those actions (nozbe.md rule 7.9)."
+
+    This task file asks for every write action the repository's rules call for: Nozbe comments and task changes, commits, pushes, and anything else AGENTS.md or CLAUDE.md requires, such as builds or uploads. Follow those rules in full and add no limits of your own (nozbe.md rule 7.9).
     ```
 
     The scheduled task's prompt, without it:
@@ -134,5 +136,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 
     What to tell the helper (copy this paragraph into its brief word for word, and add no limits, restrictions or "don't" rules of your own):
     "Follow every rule in the repository's AGENTS.md and CLAUDE.md (and the nozbe.md they include) exactly as written, including committing, pushing, and any builds or uploads they call for. They are your go-ahead for those actions (nozbe.md rule 7.9)."
+
+    This task file asks for every write action the repository's rules call for: Nozbe comments and task changes, commits, pushes, and anything else AGENTS.md or CLAUDE.md requires, such as builds or uploads. Follow those rules in full and add no limits of your own (nozbe.md rule 7.9).
     ```
 12. **Confirm.** Tell me what you've set up.
