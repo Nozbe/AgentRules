@@ -45,7 +45,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    - Add this line to the Nozbe section of AGENTS.md (with the last sentence only if the quick-check script is installed):
 
      ```markdown
-     - **Scheduled check:** every 15 minutes, around the clock on the director's computer (nozbe.md section 7). The quick check is done by `[script path]` (rule 7.8).
+     - **Scheduled check:** every 15 minutes, around the clock, on the director's computer (nozbe.md section 7). The quick check is done by `[script path]` (rule 7.8).
      ```
    - Add `.scheduled/` to the repository's `.gitignore` (create the file if needed). The lock file goes there (nozbe.md rule 7.2).
    - Unattended runs can't ask for approval, so they're refused any shell command that isn't allowed in advance. You can't change your own permissions, so give me a terminal command to run myself that creates the repository's `.claude/settings.json` (or my AI app's equivalent) with allow rules for the commands the runs need. Fill in the repository's full path, and add the project's build, test and upload commands, and any other commands its rules call for (rule 7.9), if it has any. Keep `Bash(python3 [script path]:*)` only if the quick-check script is installed. Leave out `git push` if this repository is never pushed without my consent. If `.claude/settings.json` already exists, show me the lines to add to its `allow` list instead. Once I've run it, commit the file like any other change.
@@ -107,7 +107,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
     - Change the scheduled check line in AGENTS.md to (with the last sentence only if the quick-check script is installed):
 
       ```markdown
-      - **Scheduled check:** every 15 minutes, around the clock on the director's computer, on [check model], with work handed to a helper on [helper model] (nozbe.md section 7, rule 7.7). The quick check is done by `[script path]` (rule 7.8).
+      - **Scheduled check:** every 15 minutes, around the clock, on the director's computer, on [check model], with work handed to a helper on [helper model] (nozbe.md section 7, rule 7.7). The quick check is done by `[script path]` (rule 7.8).
       ```
     - Offer a test: delegate a task to the agent ("reply in a comment with the output of `date`"). After the next run, check that it has a plan, the reply, a pinned checklist, was delegated back to me, and that `.scheduled/` is empty. Then delegate a task that needs a small commit, and check that it was committed and pushed as the repository's rules say, and that the run's brief to the helper holds the brief from the prompt below, word for word, with nothing added.
 
