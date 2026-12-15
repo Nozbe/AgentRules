@@ -23,7 +23,7 @@ Both Markdown files have a Polish version, [`nozbe.pl.md`](nozbe.pl.md) and [`se
 5. Go to "Settings" → "Integrations" → "MCP" and enable the local MCP connection.
 6. Copy the `claude mcp add …` command that Nozbe shows there. Then open Claude Code in the folder (new or existing) where you want to work with the agent and paste the command into the chat. Claude will run it and add the Nozbe connection. Start a new chat afterwards so Claude picks it up.
 7. In that new chat, paste the prompt from [`setup.md`](setup.md) to set up your agent. It asks a few questions (your team, who you are, which project) and writes the answers and the rules to the folder's AGENTS.md.
-8. Optionally, let the agent work on its own. Setup asks whether to check Nozbe every 15 minutes (7:00–22:00) and work on anything delegated to the agent. If you say yes, it:
+8. Optionally, let the agent work on its own. Setup asks whether to check Nozbe every 15 minutes, around the clock, and work on anything delegated to the agent. If you say yes, it:
    - offers to install [`nozbe_quick_check.py`](nozbe_quick_check.py), one shared copy per computer, so checks with nothing to do cost less than half as much (it needs Python 3.9 or later);
    - creates a scheduled task in the Claude app, from the same chat, so its runs work in this folder;
    - gives you a terminal command to run yourself that allows the commands the runs need, since unattended runs can't ask you for approval;

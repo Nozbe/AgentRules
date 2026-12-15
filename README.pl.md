@@ -23,7 +23,7 @@ Oba pliki Markdown są automatycznie tłumaczone z angielskich wersji źródłow
 5. Wejdź w „Ustawienia” → „Integracje” → „MCP” i włącz lokalne połączenie MCP.
 6. Skopiuj polecenie `claude mcp add …`, które pokazuje tam Nozbe. Potem otwórz Claude Code w folderze (nowym lub istniejącym), w którym chcesz pracować z agentem, i wklej polecenie do czatu. Claude je uruchomi i doda połączenie z Nozbe. Następnie zacznij nowy czat, żeby Claude je wczytał.
 7. W tym nowym czacie wklej prompt z [`setup.pl.md`](setup.pl.md), żeby skonfigurować agenta. Zada kilka pytań (o zespół, o to, kim jesteś, o projekt) i zapisze odpowiedzi oraz zasady w AGENTS.md tego folderu.
-8. Opcjonalnie pozwól agentowi pracować samodzielnie. Konfiguracja zapyta, czy sprawdzać Nozbe co 15 minut (7:00–22:00) i pracować nad wszystkim, co zostało delegowane do agenta. Jeśli się zgodzisz:
+8. Opcjonalnie pozwól agentowi pracować samodzielnie. Konfiguracja zapyta, czy sprawdzać Nozbe co 15 minut przez całą dobę i pracować nad wszystkim, co zostało delegowane do agenta. Jeśli się zgodzisz:
    - zaproponuje instalację [`nozbe_quick_check.py`](nozbe_quick_check.py), jednej wspólnej kopii na komputer, dzięki której sprawdzenia bez pracy kosztują mniej niż połowę (wymaga Pythona 3.9 lub nowszego);
    - utworzy zaplanowane zadanie w aplikacji Claude, z tego samego czatu, żeby jego uruchomienia pracowały w tym folderze;
    - da ci polecenie terminala do samodzielnego uruchomienia, które zezwala na polecenia potrzebne w uruchomieniach, bo uruchomienia bez nadzoru nie mogą prosić cię o zgodę;
