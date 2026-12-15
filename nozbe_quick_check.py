@@ -8,7 +8,9 @@ Reads the repository's AGENTS.md (the Nozbe section that setup.md step 6
 writes) and asks the local Nozbe MCP server, read-only, for:
   - open tasks delegated to the agent in the project (except the Agent task),
     plus tasks outside it whose agent comments link to the project (rule 2.3),
-    leaving out tasks whose due date is still ahead (rule 5.6);
+    leaving out tasks whose due date is still ahead (rule 5.6) and finished
+    tasks with a due date: the agent's review checklist (a pinned comment, or
+    one with checkboxes) is there and the last comment is the agent's (rule 3.2);
   - comments mentioning the agent on those tasks that the agent hasn't
     answered yet (no later comment by the agent on the same task), also on
     tasks due later.
@@ -37,7 +39,7 @@ import re
 import sys
 import urllib.request
 
-SCRIPT_VERSION = "1.1.0"
+SCRIPT_VERSION = "1.2.0"
 SERVER_NAME = "nozbe-local"
 
 
@@ -76,6 +78,9 @@ def read_setup(repo):
         "project_id": project.group(1),
         "agent_task_id": agent_task.group(1) if agent_task else None,
     }
+
+
+CHECKBOX_RE = re.compile(r"\[[ xX]\]")
 
 
 def due_later(t, now):
@@ -225,10 +230,21 @@ def main():
         return any(project_link in (c.get("body") or "") for c in comments_by_agent(t["id"]))
 
     now = dt.datetime.now(dt.timezone.utc)
+    def finished(t):
+        """Done and left delegated to the agent because it has a due date (rule 3.2)."""
+        if not t.get("due_at"):
+            return False
+        if not any(c.get("is_pinned") or CHECKBOX_RE.search(c.get("body") or "")
+                   for c in comments_by_agent(t["id"])):
+            return False
+        comments = mcp.call("get_comments", task_id=t["id"], limit=100)["comments"]
+        last = max(comments, key=lambda c: c["created_at"], default=None)
+        return last is not None and last.get("author_id") == agent
+
     work = {}
     for t in mcp.call("get_tasks", responsible_id=agent, limit=1000)["tasks"]:
         task_cache[t["id"]] = t
-        if not due_later(t, now) and ours(t):
+        if not due_later(t, now) and ours(t) and not finished(t):
             work.setdefault(t["id"], []).append("delegated")
 
     # Nozbe stores a mention as plain "@Name" text; @all and groups never match.

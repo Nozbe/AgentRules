@@ -93,7 +93,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 
    To zadanie prosi o każde działanie zapisujące, którego wymagają zasady repozytorium: komentarze i zmiany zadań w Nozbe, commity, pushe i wszystko inne, czego wymaga AGENTS.md albo CLAUDE.md, na przykład buildy albo uploady. Przestrzegaj tych zasad w całości i nie dodawaj własnych ograniczeń (zasada 7.9 w nozbe.pl.md).
    ```
-9. **Sekcje projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu dwie sekcje: „Do sprawdzenia” i „Dokumentacja”. Jeśli się zgodzę, tworzysz te, których jeszcze nie ma.
+9. **Sekcja projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu sekcję „Dokumentacja”. Jeśli się zgodzę, tworzysz ją, jeśli jeszcze jej nie ma.
 10. **Zadanie Agent (opcjonalnie).** Pytasz mnie, czy utworzyć zadanie o nazwie „Agent” w sekcji „Dokumentacja”, w którym zespół zapisuje zasady dla agenta jako komentarze (sekcja 6 w nozbe.pl.md). Jeśli się zgodzę:
     - Tworzysz zadanie w sekcji „Dokumentacja” (tworzysz sekcję, jeśli jeszcze nie istnieje). Delegujesz je do agenta (zasada 6.3 w nozbe.pl.md). Gdy zadanie zostanie utworzone, zapisujesz jego ID: AGENTS.md odwołuje się do zadania przez ID, więc link działa nawet po zmianie nazwy zadania.
     - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md:
@@ -109,7 +109,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
       ```markdown
       - **Zaplanowane sprawdzanie:** co 15 minut od 7:00 do 22:00 na komputerze dyrektora, na [model sprawdzania], z pracą przekazywaną pomocnikowi na [model pomocnika] (sekcja 7 w nozbe.pl.md, zasada 7.7). Szybkie sprawdzenie wykonuje `[ścieżka skryptu]` (zasada 7.8).
       ```
-    - Proponujesz test: delegujesz zadanie do agenta („odpowiedz w komentarzu wynikiem polecenia `date`”). Po następnym uruchomieniu sprawdzasz, że zadanie ma plan, odpowiedź i przypiętą checklistę, jest w sekcji „Do sprawdzenia” przypisane do mnie, a folder `.scheduled/` jest pusty. Potem delegujesz zadanie, które wymaga małego commita, i sprawdzasz, że został zrobiony commit i push zgodnie z zasadami repozytorium, a polecenie uruchomienia dla pomocnika zawiera polecenie z promptu poniżej, słowo w słowo, bez dodatków.
+    - Proponujesz test: delegujesz zadanie do agenta („odpowiedz w komentarzu wynikiem polecenia `date`”). Po następnym uruchomieniu sprawdzasz, że zadanie ma plan, odpowiedź i przypiętą checklistę, zostało delegowane z powrotem do mnie, a folder `.scheduled/` jest pusty. Potem delegujesz zadanie, które wymaga małego commita, i sprawdzasz, że został zrobiony commit i push zgodnie z zasadami repozytorium, a polecenie uruchomienia dla pomocnika zawiera polecenie z promptu poniżej, słowo w słowo, bez dodatków.
 
     Prompt zaplanowanego zadania, ze skryptem szybkiego sprawdzenia:
 

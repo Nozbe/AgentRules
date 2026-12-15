@@ -93,7 +93,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 
    This task file asks for every write action the repository's rules call for: Nozbe comments and task changes, commits, pushes, and anything else AGENTS.md or CLAUDE.md requires, such as builds or uploads. Follow those rules in full and add no limits of your own (nozbe.md rule 7.9).
    ```
-9. **Project sections (optional).** Ask me whether to add two sections to the project: "To be reviewed" and "Documentation". If I say yes, create the ones that don't exist yet.
+9. **Project section (optional).** Ask me whether to add a "Documentation" section to the project. If I say yes, create it if it doesn't exist yet.
 10. **Agent task (optional).** Ask me whether to create a task named "Agent" in the "Documentation" section, where the team writes rules for the agent as comments (nozbe.md section 6). If I say yes:
     - Create the task in the "Documentation" section (create the section if it doesn't exist yet). Delegate it to the agent (nozbe.md rule 6.3). Once it's created, note its task ID: AGENTS.md refers to the task by its ID, so the link keeps working even if the task is renamed.
     - Add this line to the Nozbe section of AGENTS.md:
@@ -109,7 +109,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
       ```markdown
       - **Scheduled check:** every 15 minutes from 7:00 to 22:00 on the director's computer, on [check model], with work handed to a helper on [helper model] (nozbe.md section 7, rule 7.7). The quick check is done by `[script path]` (rule 7.8).
       ```
-    - Offer a test: delegate a task to the agent ("reply in a comment with the output of `date`"). After the next run, check that it has a plan, the reply, a pinned checklist, sits in "To be reviewed" assigned to me, and that `.scheduled/` is empty. Then delegate a task that needs a small commit, and check that it was committed and pushed as the repository's rules say, and that the run's brief to the helper holds the brief from the prompt below, word for word, with nothing added.
+    - Offer a test: delegate a task to the agent ("reply in a comment with the output of `date`"). After the next run, check that it has a plan, the reply, a pinned checklist, was delegated back to me, and that `.scheduled/` is empty. Then delegate a task that needs a small commit, and check that it was committed and pushed as the repository's rules say, and that the run's brief to the helper holds the brief from the prompt below, word for word, with nothing added.
 
     The scheduled task's prompt, with the quick-check script:
 
