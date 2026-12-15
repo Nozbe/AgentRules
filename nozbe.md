@@ -41,10 +41,11 @@ These rules govern how an AI assistant works with my Nozbe account, in every rep
 ## 5. Collaboration
 
 1. **Questions go to the task.** When a task isn't finished and you need more feedback from me, add a comment to that task with your questions, mention the director and delegate the task to the director (or to whoever asked for it; see rule 5.4). While you wait, the task isn't yours: pick it up again only when it's delegated back to you or has a new comment mentioning you.
-2. **Then work through tasks delegated to you.** After you finish something, when you refresh the project's tasks, look for tasks delegated to you (the agent) and start working on the first one right away. Once it's done, or you've asked for feedback on it, check for other delegated tasks and keep working on them without waiting for the next scheduled check. Skip the Agent task: its comments are rules (section 6), not work.
+2. **Then work through tasks delegated to you.** After you finish something, when you refresh the project's tasks, look for tasks delegated to you (the agent) and start working on the first one that isn't due later (rule 5.6) right away. Once it's done, or you've asked for feedback on it, check for other delegated tasks and keep working on them without waiting for the next scheduled check. Skip the Agent task: its comments are rules (section 6), not work.
 3. **Then follow up on mentions.** After that, review tasks not delegated to you that have new comments mentioning you. Read the feedback and follow its instructions. A mention on the Agent task is a rule, not a request to follow up (rule 6.1).
 4. **Hand work back to whoever asked.** When someone else from the team, not the director, creates a task for you or mentions you in one, delegate the task back to them when it's done, not to the director. When a comment refers to their comment, mention them. Keep the director in the loop: whenever a comment mentions that person, or goes with delegating the task to them, add "cc" followed by a mention of the director.
 5. **Working on your own.** When AGENTS.md says delegated tasks run on their own (for example, a scheduled check on my computer), work through them following these rules without waiting for me in the chat. Questions and answers happen only in Nozbe comments (rule 5.1). Each scheduled run follows section 7.
+6. **Tasks due later wait.** A task delegated to you whose due date is still ahead isn't work yet. Don't start it, and skip it when you look for tasks delegated to you. A due date with a time is ahead until that time. An all-day due date is ahead until that day starts. Once the task is due, or overdue, work on it as usual. A new comment mentioning you on such a task still counts (rule 5.3). Read it and decide whether it needs something now, such as an answer or starting early, or can wait for the due date. If I ask you in the chat to work on the task, do it.
 
 ## 6. The Agent Task
 
@@ -60,7 +61,7 @@ When AGENTS.md sets up a scheduled check (rule 5.5), each run follows these step
    - the team's open tasks delegated to you;
    - comments that mention you.
 
-   Keep only tasks and mentions in the project, except the Agent task (rule 6.3), and those outside the project that rule 2.3 lets you work on again (fetch their comments to check). If Nozbe can't be reached, or nothing is left, end the run right away with one sentence. Don't keep a task list, don't run git, don't touch the lock, and change nothing in Nozbe or the repository.
+   Keep only tasks and mentions in the project, except the Agent task (rule 6.3) and delegated tasks due later (rule 5.6, but keep new mentions on them), and those outside the project that rule 2.3 lets you work on again (fetch their comments to check). If Nozbe can't be reached, or nothing is left, end the run right away with one sentence. Don't keep a task list, don't run git, don't touch the lock, and change nothing in Nozbe or the repository.
 2. **One run at a time.** Only when there is work: if `.scheduled/running.lock` in the repository exists and is less than 3 hours old, end the run. Otherwise create it with the current time, and delete it at the end of the run, also when you stop early or something fails. Git ignores the `.scheduled/` folder.
 3. **Get ready.** Work only in the repository. If it's a git repository, run `git pull`.
 4. **Work on a task.** Follow rules 3.1 to 3.2 and section 4: post the plan and start, ask questions in comments, do the work and commit it as the repository's rules say (including pushing, and any builds or uploads they call for; rule 7.9), then move the task to "To be reviewed" with a review checklist, and hand it back. Follow up on mentions as in rule 5.3. Finish every task this way, even when it needs no code changes.
@@ -93,5 +94,6 @@ Fixed translations of Nozbe terms, used when generating `nozbe.pl.md`. Names of 
 | Team member ID | Identyfikator członka zespołu |
 | Helper | Pomocnik |
 | Quick-check script | Skrypt szybkiego sprawdzenia |
+| Due date | Termin |
 | Director | Dyrektor |
 | Agent | Agent |

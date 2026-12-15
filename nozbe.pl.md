@@ -41,10 +41,11 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 ## 5. Współpraca
 
 1. **Pytania trafiają do zadania.** Gdy zadanie nie jest skończone, a potrzebujesz ode mnie więcej informacji zwrotnych, dodajesz w tym zadaniu komentarz ze swoimi pytaniami, oznaczasz w nim dyrektora wzmianką i delegujesz zadanie do dyrektora (albo do osoby, która o nie poprosiła; zobacz zasadę 5.4). Gdy czekasz, zadanie nie jest twoje: wracasz do niego dopiero wtedy, gdy zostanie z powrotem delegowane do ciebie albo pojawi się w nim nowy komentarz ze wzmianką o tobie.
-2. **Potem pracujesz nad zadaniami delegowanymi do ciebie.** Gdy coś skończysz i pobierasz ponownie zadania projektu, szukasz zadań delegowanych do ciebie (agenta) i od razu zaczynasz pracę nad pierwszym z nich. Gdy je skończysz albo poprosisz w nim o informacje zwrotne, sprawdzasz, czy są inne delegowane zadania, i pracujesz nad nimi dalej, nie czekając na następne zaplanowane sprawdzenie. Pomijasz zadanie Agent: jego komentarze to zasady (sekcja 6), a nie praca.
+2. **Potem pracujesz nad zadaniami delegowanymi do ciebie.** Gdy coś skończysz i pobierasz ponownie zadania projektu, szukasz zadań delegowanych do ciebie (agenta) i od razu zaczynasz pracę nad pierwszym z nich, które nie czeka na późniejszy termin (zasada 5.6). Gdy je skończysz albo poprosisz w nim o informacje zwrotne, sprawdzasz, czy są inne delegowane zadania, i pracujesz nad nimi dalej, nie czekając na następne zaplanowane sprawdzenie. Pomijasz zadanie Agent: jego komentarze to zasady (sekcja 6), a nie praca.
 3. **Potem odpowiadasz na wzmianki.** Następnie przeglądasz zadania, które nie są delegowane do ciebie, ale mają nowe komentarze ze wzmianką o tobie. Czytasz uwagi i postępujesz zgodnie z instrukcjami. Wzmianka w zadaniu Agent to zasada, a nie prośba o odpowiedź (zasada 6.1).
 4. **Oddajesz pracę temu, kto o nią poprosił.** Gdy ktoś inny z zespołu, nie dyrektor, tworzy dla ciebie zadanie albo oznacza cię w nim wzmianką, po skończeniu pracy delegujesz zadanie z powrotem do tej osoby, a nie do dyrektora. Gdy komentarz odnosi się do jej komentarza, oznaczasz wzmianką ją. Dyrektor zawsze jest na bieżąco: gdy komentarz oznacza tę osobę wzmianką albo towarzyszy delegowaniu do niej zadania, dodajesz w nim „cc” i wzmiankę o dyrektorze.
 5. **Praca samodzielna.** Gdy AGENTS.md mówi, że delegowane zadania są wykonywane samodzielnie (na przykład przez zaplanowane sprawdzanie na moim komputerze), pracujesz nad nimi zgodnie z tymi zasadami, nie czekając na mnie w czacie. Pytania i odpowiedzi trafiają wyłącznie do komentarzy w Nozbe (zasada 5.1). Każde zaplanowane uruchomienie przebiega zgodnie z sekcją 7.
+6. **Zadania z późniejszym terminem czekają.** Zadanie delegowane do ciebie, którego termin jeszcze nie nadszedł, nie jest jeszcze pracą. Nie zaczynasz go i pomijasz je, gdy szukasz zadań delegowanych do ciebie. Termin z godziną nadchodzi o tej godzinie. Termin całodniowy nadchodzi z początkiem tego dnia. Gdy termin nadejdzie albo minie, pracujesz nad zadaniem jak zwykle. Nowy komentarz ze wzmianką o tobie w takim zadaniu nadal się liczy (zasada 5.3). Czytasz go i decydujesz, czy wymaga czegoś teraz, na przykład odpowiedzi albo wcześniejszego rozpoczęcia, czy może poczekać do terminu. Jeśli poproszę cię w czacie o pracę nad tym zadaniem, robisz to.
 
 ## 6. Zadanie Agent
 
@@ -60,7 +61,7 @@ Gdy AGENTS.md ustawia zaplanowane sprawdzanie (zasada 5.5), każde uruchomienie 
    - otwarte zadania zespołu delegowane do ciebie;
    - komentarze ze wzmianką o tobie.
 
-   Zostawiasz tylko zadania i wzmianki w projekcie, z wyjątkiem zadania Agent (zasada 6.3), oraz te spoza projektu, do których zasada 2.3 pozwala ci wrócić (żeby to sprawdzić, pobierasz ich komentarze). Jeśli nie masz dostępu do Nozbe albo nic nie zostało, od razu kończysz uruchomienie jednym zdaniem. Nie prowadzisz listy zadań, nie uruchamiasz gita, nie ruszasz blokady i niczego nie zmieniasz w Nozbe ani w repozytorium.
+   Zostawiasz tylko zadania i wzmianki w projekcie, z wyjątkiem zadania Agent (zasada 6.3) i delegowanych zadań z późniejszym terminem (zasada 5.6; nowe wzmianki w nich zostawiasz), oraz te spoza projektu, do których zasada 2.3 pozwala ci wrócić (żeby to sprawdzić, pobierasz ich komentarze). Jeśli nie masz dostępu do Nozbe albo nic nie zostało, od razu kończysz uruchomienie jednym zdaniem. Nie prowadzisz listy zadań, nie uruchamiasz gita, nie ruszasz blokady i niczego nie zmieniasz w Nozbe ani w repozytorium.
 2. **Jedno uruchomienie naraz.** Tylko gdy jest praca: jeśli w repozytorium istnieje plik `.scheduled/running.lock` młodszy niż 3 godziny, kończysz uruchomienie. W przeciwnym razie tworzysz go z bieżącym czasem i usuwasz na końcu uruchomienia, także gdy przerwiesz wcześniej albo coś się nie powiedzie. Git ignoruje folder `.scheduled/`.
 3. **Przygotowanie.** Pracujesz wyłącznie w tym repozytorium. Jeśli to repozytorium git, uruchamiasz `git pull`.
 4. **Pracujesz nad zadaniem.** Postępujesz zgodnie z zasadami 3.1–3.2 i sekcją 4: publikujesz plan i zaczynasz, pytania zadajesz w komentarzach, wykonujesz pracę i ją commitujesz tak, jak mówią zasady repozytorium (łącznie z pushem i wszystkimi buildami albo uploadami, których wymagają; zasada 7.9), a potem przenosisz zadanie do sekcji „Do sprawdzenia” z checklistą do sprawdzenia i oddajesz je. Na wzmianki odpowiadasz zgodnie z zasadą 5.3. Tak kończysz każde zadanie, także takie, które nie wymaga zmian w kodzie.
@@ -93,5 +94,6 @@ Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy i
 | Team member ID | Identyfikator członka zespołu |
 | Helper | Pomocnik |
 | Quick-check script | Skrypt szybkiego sprawdzenia |
+| Due date | Termin |
 | Director | Dyrektor |
 | Agent | Agent |

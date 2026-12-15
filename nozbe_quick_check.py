@@ -7,9 +7,11 @@ Usage: python3 nozbe_quick_check.py <repository path> [--mcp-url URL]
 Reads the repository's AGENTS.md (the Nozbe section that setup.md step 6
 writes) and asks the local Nozbe MCP server, read-only, for:
   - open tasks delegated to the agent in the project (except the Agent task),
-    plus tasks outside it whose agent comments link to the project (rule 2.3);
+    plus tasks outside it whose agent comments link to the project (rule 2.3),
+    leaving out tasks whose due date is still ahead (rule 5.6);
   - comments mentioning the agent on those tasks that the agent hasn't
-    answered yet (no later comment by the agent on the same task).
+    answered yet (no later comment by the agent on the same task), also on
+    tasks due later.
 
 Prints exactly one of:
   NO WORK
@@ -28,13 +30,14 @@ The token is read at run time and never printed.
 Stdlib only, Python 3.9+. Source: https://github.com/Nozbe/AgentRules
 """
 import argparse
+import datetime as dt
 import json
 import os
 import re
 import sys
 import urllib.request
 
-SCRIPT_VERSION = "1.0.1"
+SCRIPT_VERSION = "1.1.0"
 SERVER_NAME = "nozbe-local"
 
 
@@ -73,6 +76,30 @@ def read_setup(repo):
         "project_id": project.group(1),
         "agent_task_id": agent_task.group(1) if agent_task else None,
     }
+
+
+def due_later(t, now):
+    """The task's due date is still ahead (rule 5.6): a time not reached yet,
+    or an all-day date after today, in this computer's time zone."""
+    due = t.get("due_at")
+    if due is None or due == "":
+        return False
+    try:
+        if isinstance(due, (int, float)):
+            due = dt.datetime.fromtimestamp(due / 1000, dt.timezone.utc)
+        else:
+            due = dt.datetime.fromisoformat(str(due).replace("Z", "+00:00"))
+            if due.tzinfo is None:
+                due = due.replace(tzinfo=dt.timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        return False  # a date we can't read doesn't hold the task back
+    if t.get("is_all_day"):
+        # Nozbe stores an all-day date at midnight, in UTC or in the local
+        # time zone of whoever set it (e.g. 23:00 UTC the day before), so take
+        # the nearest UTC midnight as the day.
+        day = (due.astimezone(dt.timezone.utc) + dt.timedelta(hours=12)).date()
+        return day > now.astimezone().date()
+    return due > now
 
 
 def load_json(path):
@@ -197,10 +224,11 @@ def main():
             return True
         return any(project_link in (c.get("body") or "") for c in comments_by_agent(t["id"]))
 
+    now = dt.datetime.now(dt.timezone.utc)
     work = {}
     for t in mcp.call("get_tasks", responsible_id=agent, limit=1000)["tasks"]:
         task_cache[t["id"]] = t
-        if ours(t):
+        if not due_later(t, now) and ours(t):
             work.setdefault(t["id"], []).append("delegated")
 
     # Nozbe stores a mention as plain "@Name" text; @all and groups never match.
