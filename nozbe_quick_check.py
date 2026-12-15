@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quick check for a scheduled Nozbe agent run (nozbe.md rule 7.1), without a model.
+"""Quick check for a scheduled Nozbe agent run (nozbe.md rule 7.8), without a model.
 
 Usage: python3 nozbe_quick_check.py <repository path> [--mcp-url URL]
        python3 nozbe_quick_check.py --version
@@ -34,7 +34,7 @@ import re
 import sys
 import urllib.request
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.0.1"
 SERVER_NAME = "nozbe-local"
 
 
@@ -164,7 +164,7 @@ class Mcp:
 
 def main():
     p = argparse.ArgumentParser(
-        description="Quick check for a scheduled Nozbe agent run (nozbe.md rule 7.1).")
+        description="Quick check for a scheduled Nozbe agent run (nozbe.md rule 7.8).")
     p.add_argument("repo", nargs="?", help="path to the repository with the Nozbe section in AGENTS.md")
     p.add_argument("--mcp-url", help="Nozbe MCP server URL (default: NOZBE_MCP_URL or Claude Code's config)")
     p.add_argument("--version", action="version", version=f"nozbe_quick_check {SCRIPT_VERSION}")
