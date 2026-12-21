@@ -8,7 +8,7 @@ Zestaw zasad pracy z agentami AI w Nozbe przez lokalne połączenie MCP.
 
 ## Pliki
 
-- [`nozbe.pl.md`](nozbe.pl.md): zasady pracy agenta AI w Nozbe — w którym zespole i projekcie pracuje, jak obsługuje zadania i komentarze oraz jak współpracuje z ludźmi.
+- [`nozbe.pl.md`](nozbe.pl.md): zasady pracy agenta AI w Nozbe — w którym zespole i projektach pracuje, jak obsługuje zadania i komentarze oraz jak współpracuje z ludźmi.
 - [`setup.pl.md`](setup.pl.md): prompt do wstępnej konfiguracji repozytorium. Sprawdza połączenie z Nozbe, pyta o zespół, dyrektora, agenta i projekt, a potem dodaje je wraz z zasadami do AGENTS.md repozytorium (CLAUDE.md go importuje, więc działa to z Claude Code i innymi agentami AI). Może też ustawić sprawdzanie co 15 minut, dzięki któremu agent sam bierze się za delegowane do niego zadania, ze skryptem szybkiego sprawdzenia opisanym niżej i opcjonalnie z tanim modelem do sprawdzania, który przekazuje pracę mocniejszemu.
 - [`nozbe_quick_check.py`](nozbe_quick_check.py): opcjonalny skrypt do tego zaplanowanego sprawdzania. Pyta Nozbe, czy jakieś zadanie delegowane do agenta czeka na pracę już teraz (nie ma późniejszego terminu) albo go wzmiankuje, i wypisuje `NO WORK`, `WORK` z ID zadań albo `NOZBE UNREACHABLE` — bez udziału modelu. Większość sprawdzeń nie znajduje nic do zrobienia, więc skrypt obniża ich koszt o ponad połowę (w Claude Code spokojne uruchomienie spadło z około 341 tys. do 151 tys. tokenów). Python 3.9+, tylko biblioteka standardowa; instaluje go `setup.pl.md`.
 

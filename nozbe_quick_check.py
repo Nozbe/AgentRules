@@ -6,8 +6,10 @@ Usage: python3 nozbe_quick_check.py <repository path> [--mcp-url URL]
 
 Reads the repository's AGENTS.md (the Nozbe section that setup.md step 6
 writes) and asks the local Nozbe MCP server, read-only, for:
-  - open tasks delegated to the agent in the project (except the Agent task),
-    plus tasks outside it whose agent comments link to the project (rule 2.3),
+  - open tasks delegated to the agent in the repository's projects (every
+    "Project:" line in AGENTS.md; the first is the home project), except the
+    Agent task, plus tasks outside them whose agent comments link to one of
+    them (rule 2.3),
     leaving out tasks whose due date is still ahead (rule 5.6) and finished
     tasks with a due date: the agent's review checklist (a pinned comment, or
     one with checkboxes) is there and the last comment is the agent's (rule 3.2);
@@ -39,7 +41,7 @@ import re
 import sys
 import urllib.request
 
-SCRIPT_VERSION = "1.2.0"
+SCRIPT_VERSION = "1.3.0"
 SERVER_NAME = "nozbe-local"
 
 
@@ -69,13 +71,13 @@ def read_setup(repo):
     section = re.search(r"^## Nozbe[ \t]*$(.*?)(?=^## |\Z)", text, re.M | re.S)
     if section:
         text = section.group(1)
-    agent, project, agent_task = AGENT_RE.search(text), PROJECT_RE.search(text), AGENT_TASK_RE.search(text)
-    if not agent or not project:
+    agent, projects, agent_task = AGENT_RE.search(text), PROJECT_RE.findall(text), AGENT_TASK_RE.search(text)
+    if not agent or not projects:
         fail("AGENTS.md has no Nozbe agent or project (see setup.md step 6)")
     return {
         "username": agent.group(1),
         "agent_id": agent.group(2),
-        "project_id": project.group(1),
+        "project_ids": projects,  # the first is the home project
         "agent_task_id": agent_task.group(1) if agent_task else None,
     }
 
@@ -206,8 +208,9 @@ def main():
 
     s = read_setup(a.repo)
     mcp = Mcp(*find_server(a.repo, a.mcp_url))
-    agent, project, agent_task = s["agent_id"], s["project_id"], s["agent_task_id"]
-    project_link = f"/projects/{project}"
+    agent, agent_task = s["agent_id"], s["agent_task_id"]
+    projects = set(s["project_ids"])
+    project_links = [f"/projects/{p}" for p in projects]
     task_cache, agent_comments = {}, {}
 
     def task(tid):
@@ -222,12 +225,13 @@ def main():
         return agent_comments[tid]
 
     def ours(t):
-        """In the project, or outside it but linked to it by the agent (rule 2.3)."""
+        """In one of the projects, or outside them but linked to one by the agent (rule 2.3)."""
         if t["id"] == agent_task:
             return False
-        if t.get("project_id") == project:
+        if t.get("project_id") in projects:
             return True
-        return any(project_link in (c.get("body") or "") for c in comments_by_agent(t["id"]))
+        return any(link in (c.get("body") or "")
+                   for c in comments_by_agent(t["id"]) for link in project_links)
 
     now = dt.datetime.now(dt.timezone.utc)
     def finished(t):
@@ -242,7 +246,11 @@ def main():
         return last is not None and last.get("author_id") == agent
 
     work = {}
-    for t in mcp.call("get_tasks", responsible_id=agent, limit=1000)["tasks"]:
+    delegated = mcp.call("get_tasks", responsible_id=agent, limit=1000)
+    if delegated.get("has_more"):
+        print("warning: more than 1000 tasks are delegated to the agent; some were not checked",
+              file=sys.stderr)
+    for t in delegated["tasks"]:
         task_cache[t["id"]] = t
         if not due_later(t, now) and ours(t) and not finished(t):
             work.setdefault(t["id"], []).append("delegated")

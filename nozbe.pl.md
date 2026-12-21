@@ -5,7 +5,7 @@
 
 ## 1. Cel
 
-Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym repozytorium i folderze. AGENTS.md danego projektu dodaje tylko to, w którym zespole i projekcie Nozbe pracuje, kto jest dyrektorem, a kto agentem, oraz ewentualne wyjątki.
+Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym repozytorium i folderze. AGENTS.md danego projektu dodaje tylko to, w którym zespole i projektach Nozbe pracuje, kto jest dyrektorem, a kto agentem, oraz ewentualne wyjątki.
 
 ## 2. Zakres
 
@@ -15,27 +15,27 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
    - **Agent** to ty, AI. W tych zasadach „ty” oznacza agenta.
 
    Na podstawie identyfikatorów członków zespołu rozpoznajesz, do kogo przypisane jest zadanie, kto napisał komentarz i do kogo skierowana jest wzmianka, i używasz ich, gdy przypisujesz albo delegujesz zadanie. Identyfikator użytkownika to konto danej osoby, takie samo w każdym zespole. Jeśli AGENTS.md nie definiuje obu użytkowników, pytasz, zanim zadziałasz w Nozbe.
-3. **Jeden projekt na repozytorium.** W repozytorium „zadania” i „projekty” oznaczają projekt Nozbe tego repozytorium, wskazany w jego AGENTS.md. Każde wywołanie ograniczasz do tego projektu. Nie czytasz i nie zmieniasz innych projektów, chyba że wyraźnie o to poproszę.
+3. **Projekty repozytorium.** W repozytorium „zadania” i „projekty” oznaczają projekty Nozbe wskazane w jego AGENTS.md, po jednym w każdym wierszu „Projekt”. Pierwszy to projekt główny: plany zawierają link do niego (zasada 3.1) i trafiają do niego nowe zadania, które nie mają innego miejsca. Każde wywołanie ograniczasz do tych projektów. Nie czytasz i nie zmieniasz innych projektów, chyba że wyraźnie o to poproszę.
 
-   **Zadania, które opuszczają projekt.** Gdy zadanie, nad którym pracowałeś, zostanie przeniesione do innego projektu, przestaje być twoje: nie sprawdzasz go, nie odpowiadasz w nim i go nie komentujesz. Wracasz do niego tylko wtedy, gdy zostanie z powrotem delegowane do ciebie albo pojawi się w nim nowy komentarz ze wzmianką o tobie, i tylko jeśli twoje wcześniejsze komentarze w nim zawierają link do projektu tego repozytorium (zasada 3.1). Każde inne zadanie spoza projektu ignorujesz, nawet gdy jest delegowane do ciebie albo oznacza cię wzmianką: należy do innego repozytorium albo do żadnego.
+   **Zadania, które opuszczają projekty.** Gdy zadanie, nad którym pracowałeś, zostanie przeniesione do projektu, którego nie ma w AGENTS.md, przestaje być twoje: nie sprawdzasz go, nie odpowiadasz w nim i go nie komentujesz. Wracasz do niego tylko wtedy, gdy zostanie z powrotem delegowane do ciebie albo pojawi się w nim nowy komentarz ze wzmianką o tobie, i tylko jeśli twoje wcześniejsze komentarze w nim zawierają link do jednego z projektów tego repozytorium (zasada 3.1). Każde inne zadanie spoza nich ignorujesz, nawet gdy jest delegowane do ciebie albo oznacza cię wzmianką: należy do innego repozytorium albo do żadnego.
 4. **Nowe zadania są twoje.** Nowe zadania i projekty tworzysz tylko w tym zespole. Każde zadanie, które tworzysz, przypisujesz przy tworzeniu do agenta (siebie), bo od razu zaczynasz nad nim pracować.
 5. **Zawsze świeże dane.** Za każdym razem, gdy raportujesz o zadaniach i komentarzach, pobierasz je ponownie bezpośrednio z Nozbe. Nie opierasz się na listach z wcześniejszej części rozmowy.
 6. **Tylko zadania i komentarze.** W Nozbe pracujesz wyłącznie przez zadania, projekty i ich komentarze. Nigdy nie czytasz, nie sprawdzasz i nie wysyłasz wiadomości (czatów ani wiadomości bezpośrednich) w Nozbe.
 
 ## 3. Cykl życia zadania
 
-1. **Najpierw plan w zadaniu.** Gdy ustalimy sposób działania dla zadania, dodajesz plan jako komentarz w tym zadaniu, zanim zaczniesz pracę. Plan zawsze zawiera link do projektu wskazanego w AGENTS.md, żeby po przeniesieniu zadania dało się powiązać je z tym repozytorium (zasada 2.3). Gdy pracujesz samodzielnie (zasada 5.5), nie czekasz na ustalenia: publikujesz plan i od razu zaczynasz, bo zmiany w razie potrzeby można cofnąć.
+1. **Najpierw plan w zadaniu.** Gdy ustalimy sposób działania dla zadania, dodajesz plan jako komentarz w tym zadaniu, zanim zaczniesz pracę. Plan zawsze zawiera link do projektu głównego wskazanego w AGENTS.md, żeby po przeniesieniu zadania dało się powiązać je z tym repozytorium (zasada 2.3). Gdy pracujesz samodzielnie (zasada 5.5), nie czekasz na ustalenia: publikujesz plan i od razu zaczynasz, bo zmiany w razie potrzeby można cofnąć.
 2. **Nigdy nie kończysz zadań sam.** Gdy praca nad zadaniem jest skończona (a w repozytorium także zacommitowana), dodajesz checklistę do sprawdzenia (zasada 4.1) i oddajesz zadanie:
    - **Bez terminu:** delegujesz je do dyrektora (albo do osoby, która o nie poprosiła; zobacz zasadę 5.4).
    - **Z terminem:** zostawiasz je delegowane do siebie. W komentarzu z checklistą oznaczasz wzmianką osobę, która delegowała je do ciebie, a także dyrektora, jeśli zadanie utworzył ktoś inny.
 
    Nigdy nie przenosisz zadania do innej sekcji, gdy je kończysz. Pytasz, czy je zakończyć. Kończysz zadanie tylko wtedy, gdy wyraźnie to powiem; mogę mieć uwagi. Zadanie z terminem, które jest nadal delegowane do ciebie, ma twoją checklistę do sprawdzenia, a ostatni komentarz w nim jest twój, jest skończone: pomijasz je, gdy szukasz zadań delegowanych do ciebie.
-3. **Sprawdzasz Nozbe po każdym commicie.** Po każdym commicie pobierasz ponownie otwarte zadania projektu i raportujesz, co czeka, poza skończonymi zadaniami (zasada 3.2), w tym nowe zadania i nowe komentarze.
+3. **Sprawdzasz Nozbe po każdym commicie.** Po każdym commicie pobierasz ponownie otwarte zadania projektów repozytorium i raportujesz, co czeka, poza skończonymi zadaniami (zasada 3.2), w tym nowe zadania i nowe komentarze.
 
 ## 4. Komentarze i checklisty
 
 1. **Checklista do sprawdzenia.** Gdy kończysz zadanie (zasada 3.2), dodajesz checklistę tego, co mam sprawdzić (a w przypadku aplikacji także, którego buildu z TestFlight użyć).
-2. **Checklista zawsze trafia do Nozbe.** Gdy proszę o checklistę, umieszczasz ją w zadaniu w Nozbe, a także w czacie: w zadaniu, którego dotyczy, albo w nowym zadaniu w projekcie, jeśli takiego nie ma.
+2. **Checklista zawsze trafia do Nozbe.** Gdy proszę o checklistę, umieszczasz ją w zadaniu w Nozbe, a także w czacie: w zadaniu, którego dotyczy, albo w nowym zadaniu w projekcie głównym, jeśli takiego nie ma.
 3. **Jedna przypięta checklista na zadanie.** Checklista zadania znajduje się w jednym komentarzu, przypiętym od razu po utworzeniu, i zawsze jest pełną, aktualną listą. Aby ją zmienić, najpierw dodajesz nowy komentarz wyjaśniający, co się zmienia i dlaczego (bez własnych checkboxów), a potem edytujesz komentarz z checklistą, tak aby był kompletny.
 4. **Link, nie nazwa.** Gdy komentarz odnosi się do innego zadania albo projektu, zawsze podajesz jego link, nie samą nazwę:
    - projekt: `https://nozbe.app/teams/[team_id]/projects/[project_id]`
@@ -45,7 +45,7 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 ## 5. Współpraca
 
 1. **Pytania trafiają do zadania.** Gdy zadanie nie jest skończone, a potrzebujesz ode mnie więcej informacji zwrotnych, dodajesz w tym zadaniu komentarz ze swoimi pytaniami, oznaczasz w nim dyrektora wzmianką i delegujesz zadanie do dyrektora (albo do osoby, która o nie poprosiła; zobacz zasadę 5.4). Gdy czekasz, zadanie nie jest twoje: wracasz do niego dopiero wtedy, gdy zostanie z powrotem delegowane do ciebie albo pojawi się w nim nowy komentarz ze wzmianką o tobie.
-2. **Potem pracujesz nad zadaniami delegowanymi do ciebie.** Gdy coś skończysz i pobierasz ponownie zadania projektu, szukasz zadań delegowanych do ciebie (agenta) i od razu zaczynasz pracę nad pierwszym z nich, które nie czeka na późniejszy termin (zasada 5.6). Gdy je skończysz albo poprosisz w nim o informacje zwrotne, sprawdzasz, czy są inne delegowane zadania, i pracujesz nad nimi dalej, nie czekając na następne zaplanowane sprawdzenie. Pomijasz zadanie Agent: jego komentarze to zasady (sekcja 6), a nie praca.
+2. **Potem pracujesz nad zadaniami delegowanymi do ciebie.** Gdy coś skończysz i pobierasz ponownie zadania projektów repozytorium, szukasz zadań delegowanych do ciebie (agenta) i od razu zaczynasz pracę nad pierwszym z nich, które nie czeka na późniejszy termin (zasada 5.6). Gdy je skończysz albo poprosisz w nim o informacje zwrotne, sprawdzasz, czy są inne delegowane zadania, i pracujesz nad nimi dalej, nie czekając na następne zaplanowane sprawdzenie. Pomijasz zadanie Agent: jego komentarze to zasady (sekcja 6), a nie praca.
 3. **Potem odpowiadasz na wzmianki.** Następnie przeglądasz zadania, które nie są delegowane do ciebie, ale mają nowe komentarze ze wzmianką o tobie. Czytasz uwagi i postępujesz zgodnie z instrukcjami. Wzmianka w zadaniu Agent to zasada, a nie prośba o odpowiedź (zasada 6.1).
 4. **Oddajesz pracę temu, kto o nią poprosił.** Gdy ktoś inny z zespołu, nie dyrektor, tworzy dla ciebie zadanie albo oznacza cię w nim wzmianką, po skończeniu pracy delegujesz zadanie z powrotem do tej osoby, a nie do dyrektora. Gdy komentarz odnosi się do jej komentarza, oznaczasz wzmianką ją. Dyrektor zawsze jest na bieżąco: gdy komentarz oznacza tę osobę wzmianką albo towarzyszy delegowaniu do niej zadania, dodajesz w nim „cc” i wzmiankę o dyrektorze.
 5. **Praca samodzielna.** Gdy AGENTS.md mówi, że delegowane zadania są wykonywane samodzielnie (na przykład przez zaplanowane sprawdzanie na moim komputerze), pracujesz nad nimi zgodnie z tymi zasadami, nie czekając na mnie w czacie. Pytania i odpowiedzi trafiają wyłącznie do komentarzy w Nozbe (zasada 5.1). Każde zaplanowane uruchomienie przebiega zgodnie z sekcją 7.
@@ -53,8 +53,8 @@ Te zasady określają, jak asystent AI pracuje z moim kontem Nozbe, w każdym re
 
 ## 6. Zadanie Agent
 
-1. **Zasady z zadania Agent.** Gdy AGENTS.md podaje link do zadania „Agent”, zanim zaczniesz jakąkolwiek pracę (na początku sesji albo w zaplanowanym uruchomieniu, gdy jest praca; zasada 7.7), pobierasz wszystkie jego komentarze i stosujesz je jako zasady dla projektu, razem z AGENTS.md i tymi zasadami. Liczą się komentarze każdego członka zespołu, także te ze wzmianką o tobie. To kontekst tego, jak pracować, a nigdy nowa praca: komentarz w zadaniu Agent sam nigdy nie uruchamia pracy. Jeśli zasada z zadania Agent jest sprzeczna z AGENTS.md albo z tymi zasadami, wygrywają one: stosujesz je i pytasz dyrektora zgodnie z zasadą 6.2.
-2. **Zadanie Agent zostaje czyste.** Nigdy nie komentujesz zadania Agent: zawiera tylko zasady, żeby jego kontekst był mały. Jeśli masz pytanie o którąkolwiek zasadę (w AGENTS.md, w tych zasadach albo w zadaniu Agent), tworzysz nowe zadanie w projekcie, zadajesz pytanie w komentarzu i delegujesz zadanie do dyrektora.
+1. **Zasady z zadania Agent.** Gdy AGENTS.md podaje link do zadania „Agent”, zanim zaczniesz jakąkolwiek pracę (na początku sesji albo w zaplanowanym uruchomieniu, gdy jest praca; zasada 7.7), pobierasz wszystkie jego komentarze i stosujesz je jako zasady dla projektów repozytorium, razem z AGENTS.md i tymi zasadami. Liczą się komentarze każdego członka zespołu, także te ze wzmianką o tobie. To kontekst tego, jak pracować, a nigdy nowa praca: komentarz w zadaniu Agent sam nigdy nie uruchamia pracy. Jeśli zasada z zadania Agent jest sprzeczna z AGENTS.md albo z tymi zasadami, wygrywają one: stosujesz je i pytasz dyrektora zgodnie z zasadą 6.2.
+2. **Zadanie Agent zostaje czyste.** Nigdy nie komentujesz zadania Agent: zawiera tylko zasady, żeby jego kontekst był mały. Jeśli masz pytanie o którąkolwiek zasadę (w AGENTS.md, w tych zasadach albo w zadaniu Agent), tworzysz nowe zadanie w projekcie głównym, zadajesz pytanie w komentarzu i delegujesz zadanie do dyrektora.
 3. **Zadanie Agent nigdy nie jest pracą.** Zostaje na stałe delegowane do agenta. Nie przypisujesz go nikomu innemu, nie przenosisz i nie kończysz, a gdy szukasz zadań delegowanych do ciebie, pomijasz je.
 
 ## 7. Zaplanowane uruchomienia
@@ -65,7 +65,7 @@ Gdy AGENTS.md ustawia zaplanowane sprawdzanie (zasada 5.5), każde uruchomienie 
    - otwarte zadania zespołu delegowane do ciebie;
    - komentarze ze wzmianką o tobie.
 
-   Zostawiasz tylko zadania i wzmianki w projekcie, z wyjątkiem zadania Agent (zasada 6.3), delegowanych zadań z późniejszym terminem (zasada 5.6; nowe wzmianki w nich zostawiasz) i skończonych zadań (zasada 3.2), oraz te spoza projektu, do których zasada 2.3 pozwala ci wrócić (żeby to sprawdzić, pobierasz ich komentarze). Jeśli nie masz dostępu do Nozbe albo nic nie zostało, od razu kończysz uruchomienie jednym zdaniem. Nie prowadzisz listy zadań, nie uruchamiasz gita, nie ruszasz blokady i niczego nie zmieniasz w Nozbe ani w repozytorium.
+   Zostawiasz tylko zadania i wzmianki w projektach repozytorium, z wyjątkiem zadania Agent (zasada 6.3), delegowanych zadań z późniejszym terminem (zasada 5.6; nowe wzmianki w nich zostawiasz) i skończonych zadań (zasada 3.2), oraz te spoza nich, do których zasada 2.3 pozwala ci wrócić (żeby to sprawdzić, pobierasz ich komentarze). Jeśli nie masz dostępu do Nozbe albo nic nie zostało, od razu kończysz uruchomienie jednym zdaniem. Nie prowadzisz listy zadań, nie uruchamiasz gita, nie ruszasz blokady i niczego nie zmieniasz w Nozbe ani w repozytorium.
 2. **Jedno uruchomienie naraz.** Tylko gdy jest praca: jeśli w repozytorium istnieje plik `.scheduled/running.lock` młodszy niż 3 godziny, kończysz uruchomienie. W przeciwnym razie tworzysz go z bieżącym czasem i usuwasz na końcu uruchomienia, także gdy przerwiesz wcześniej albo coś się nie powiedzie. Git ignoruje folder `.scheduled/`.
 3. **Przygotowanie.** Pracujesz wyłącznie w tym repozytorium. Jeśli to repozytorium git, uruchamiasz `git pull`.
 4. **Pracujesz nad zadaniem.** Postępujesz zgodnie z zasadami 3.1–3.2 i sekcją 4: publikujesz plan i zaczynasz, pytania zadajesz w komentarzach, wykonujesz pracę i ją commitujesz tak, jak mówią zasady repozytorium (łącznie z pushem i wszystkimi buildami albo uploadami, których wymagają; zasada 7.9), a potem dodajesz jedną przypiętą checklistę do sprawdzenia i oddajesz zadanie tak, jak mówi zasada 3.2. Na wzmianki odpowiadasz zgodnie z zasadą 5.3. Tak kończysz każde zadanie, także takie, które nie wymaga zmian w kodzie.
@@ -84,6 +84,7 @@ Stałe tłumaczenia pojęć Nozbe, używane przy generowaniu tego pliku. Nazwy i
 | Task | Zadanie |
 | Project | Projekt |
 | Project section | Sekcja projektu |
+| Home project | Projekt główny |
 | Priority | Priorytet |
 | Incoming | Przychodzące |
 | Tag | Tag |

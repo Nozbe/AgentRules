@@ -16,6 +16,8 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 5. **Project.** Find the repository's name (the name of its folder). Look in the team for a project with the same name.
    - If there is one, ask me to confirm it's the project for this repository.
    - If there isn't, propose creating it. Once I agree, create a project with the repository's name in the team, visible to the entire team.
+
+   This is the home project. Then ask me whether the agent should also work in other projects of the team. For each one I name, find it in the team and ask me to confirm it.
 6. **Write AGENTS.md.** Show me what you'll add, then add it to the repository's AGENTS.md once I agree (create the file if it doesn't exist):
 
    ```markdown
@@ -27,7 +29,9 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
    - Project: [project name] (https://nozbe.app/teams/[team_id]/projects/[project_id])
    ```
 
-   Keep these lines exactly in this form: the quick-check script (`nozbe_quick_check.py`, step 8) reads the agent and project lines, and the Agent task line from step 10. If this template changes, change the script's patterns with it.
+   For each further project from step 5, add another Project line after the first one, in the same form. The first Project line is the home project (nozbe.md rule 2.3).
+
+   Keep these lines exactly in this form: the quick-check script (`nozbe_quick_check.py`, step 8) reads the agent line, every Project line and the Agent task line from step 10. If this template changes, change the script's patterns with it.
 
    Then make sure Claude Code reads AGENTS.md: if there's no CLAUDE.md, create one containing only `@AGENTS.md`. If CLAUDE.md exists but doesn't import AGENTS.md, add `@AGENTS.md` at its top.
 7. **Rules.** Once the Nozbe setup is done, ask me how to add the rules, `nozbe.md` from https://github.com/Nozbe/AgentRules:

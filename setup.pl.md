@@ -16,6 +16,8 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 5. **Projekt.** Ustalasz nazwę repozytorium (nazwę jego folderu). Szukasz w zespole projektu o tej samej nazwie.
    - Jeśli taki jest, prosisz mnie o potwierdzenie, że to projekt tego repozytorium.
    - Jeśli go nie ma, proponujesz jego utworzenie. Gdy się zgodzę, tworzysz w zespole projekt o nazwie repozytorium, widoczny dla całego zespołu.
+
+   To jest projekt główny. Potem pytasz mnie, czy agent ma pracować także w innych projektach zespołu. Każdy, który wskażę, odszukujesz w zespole i prosisz mnie o jego potwierdzenie.
 6. **Zapisujesz AGENTS.md.** Pokazujesz mi, co dodasz, a gdy się zgodzę, dodajesz to do AGENTS.md repozytorium (tworzysz plik, jeśli nie istnieje):
 
    ```markdown
@@ -27,7 +29,9 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
    - Projekt: [nazwa projektu] (https://nozbe.app/teams/[team_id]/projects/[project_id])
    ```
 
-   Zachowujesz dokładnie tę postać wierszy: skrypt szybkiego sprawdzenia (`nozbe_quick_check.py`, krok 8) odczytuje z nich wiersze agenta i projektu oraz wiersz zadania Agent z kroku 10. Jeśli ten szablon się zmieni, razem z nim zmieniasz wzorce w skrypcie.
+   Dla każdego kolejnego projektu z kroku 5 dodajesz po pierwszym kolejny wiersz „Projekt” w tej samej postaci. Pierwszy wiersz „Projekt” to projekt główny (zasada 2.3 w nozbe.pl.md).
+
+   Zachowujesz dokładnie tę postać wierszy: skrypt szybkiego sprawdzenia (`nozbe_quick_check.py`, krok 8) odczytuje z nich wiersz agenta, każdy wiersz „Projekt” oraz wiersz zadania Agent z kroku 10. Jeśli ten szablon się zmieni, razem z nim zmieniasz wzorce w skrypcie.
 
    Potem upewniasz się, że Claude Code czyta AGENTS.md: jeśli nie ma CLAUDE.md, tworzysz go z samym `@AGENTS.md`. Jeśli CLAUDE.md istnieje, ale nie importuje AGENTS.md, dodajesz `@AGENTS.md` na jego początku.
 7. **Zasady.** Gdy konfiguracja Nozbe jest gotowa, pytasz mnie, jak dodać zasady, czyli `nozbe.pl.md` z https://github.com/Nozbe/AgentRules:
