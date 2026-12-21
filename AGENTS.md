@@ -6,7 +6,7 @@ This repository holds the rules for how AI works with Nozbe, in English and Poli
 
 - `nozbe.md`: the rules in English. **This is the source of truth.**
 - `nozbe.pl.md`: the Polish translation, generated from `nozbe.md`.
-- `setup.md`: a prompt that connects a repository to Nozbe and writes the team, director, agent and project to its AGENTS.md. **The English version is the source of truth.**
+- `setup.md`: a prompt that connects a repository to Nozbe and writes the team, director, agent and projects to its AGENTS.md. **The English version is the source of truth.**
 - `setup.pl.md`: the Polish translation, generated from `setup.md`.
 - `nozbe_quick_check.py`: the scheduled quick check (`nozbe.md` rule 7.8), stdlib-only Python 3.9+. English only. Its AGENTS.md patterns must match the template in `setup.md` step 6 (and `setup.pl.md`); bump `SCRIPT_VERSION` on every change.
 - `README.md`: a short description of the repository for GitHub.

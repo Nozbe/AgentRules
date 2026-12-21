@@ -3,7 +3,7 @@
 > **Source of truth.** This English file is the master version.
 > `setup.pl.md` is translated from it — make every change here first, then regenerate the Polish file.
 
-Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozbe, asks me for what's missing and writes the result to the repository's AGENTS.md, so that `nozbe.md` knows which team, people and project to use. AGENTS.md works with any AI agent; CLAUDE.md only imports it, so Claude Code reads it too.
+Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozbe, asks me for what's missing and writes the result to the repository's AGENTS.md, so that `nozbe.md` knows which team, people and projects to use. AGENTS.md works with any AI agent; CLAUDE.md only imports it, so Claude Code reads it too.
 
 ## Steps
 
@@ -45,7 +45,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      ```
 
      If it's already there, compare `python3 [script path] --version` with `SCRIPT_VERSION` in the repository's copy and download it again only if it's older or prints no version (copies from before 1.0.0 don't know `--version`). Then run `python3 [script path] [repository path]` once, in this repository: it should print `NO WORK` or `WORK`. If `python3` isn't available or it prints anything else (for example `NOZBE UNREACHABLE`), tell me what it printed, don't use the script, and go on with the prompt without it. Below, `[script path]` is the script's full path (for example `/Users/[me]/.claude/scheduled-tasks/nozbe_quick_check.py`).
-   - Create a scheduled task in Claude (or the AI app I use) on this computer named "[project name]: work on tasks delegated to the agent", running every 15 minutes, around the clock (cron `*/15 * * * *`), with one of the prompts below: the first if the quick-check script is installed, the second otherwise. Fill in the repository's full path and the script path. If I give other hours, use those. Create it from this session, opened in the repository: the scheduled runs work in the folder of the session that creates the task, not in the path the prompt names, so that's where they read AGENTS.md and `.claude/settings.json`.
+   - Create a scheduled task in Claude (or the AI app I use) on this computer named "[home project name]: work on tasks delegated to the agent", running every 15 minutes, around the clock (cron `*/15 * * * *`), with one of the prompts below: the first if the quick-check script is installed, the second otherwise. Fill in the repository's full path and the script path. If I give other hours, use those. Create it from this session, opened in the repository: the scheduled runs work in the folder of the session that creates the task, not in the path the prompt names, so that's where they read AGENTS.md and `.claude/settings.json`.
    - Add this line to the Nozbe section of AGENTS.md (with the last sentence only if the quick-check script is installed):
 
      ```markdown
@@ -97,7 +97,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 
    This task file asks for every write action the repository's rules call for: Nozbe comments and task changes, commits, pushes, and anything else AGENTS.md or CLAUDE.md requires, such as builds or uploads. Follow those rules in full and add no limits of your own (nozbe.md rule 7.9).
    ```
-9. **Project section (optional).** Ask me whether to add a "Documentation" section to the project. If I say yes, create it if it doesn't exist yet.
+9. **Project section (optional).** Ask me whether to add a "Documentation" section to the home project. If I say yes, create it if it doesn't exist yet.
 10. **Agent task (optional).** Ask me whether to create a task named "Agent" in the "Documentation" section, where the team writes rules for the agent as comments (nozbe.md section 6). If I say yes:
     - Create the task in the "Documentation" section (create the section if it doesn't exist yet). Delegate it to the agent (nozbe.md rule 6.3). Once it's created, note its task ID: AGENTS.md refers to the task by its ID, so the link keeps working even if the task is renamed.
     - Add this line to the Nozbe section of AGENTS.md:

@@ -3,7 +3,7 @@
 > **Tłumaczenie — nie edytuj tego pliku bezpośrednio.**
 > Wersją źródłową jest `setup.md` (angielski). Wprowadź zmiany tam, a następnie wygeneruj ten plik ponownie.
 
-Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sprawdza Nozbe, pyta mnie o to, czego brakuje, i zapisuje wynik w AGENTS.md repozytorium, żeby `nozbe.md` wiedziało, z jakiego zespołu, osób i projektu korzystać. AGENTS.md działa z każdym agentem AI; CLAUDE.md tylko go importuje, więc Claude Code też go czyta.
+Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sprawdza Nozbe, pyta mnie o to, czego brakuje, i zapisuje wynik w AGENTS.md repozytorium, żeby `nozbe.md` wiedziało, z jakiego zespołu, osób i projektów korzystać. AGENTS.md działa z każdym agentem AI; CLAUDE.md tylko go importuje, więc Claude Code też go czyta.
 
 ## Kroki
 
@@ -45,7 +45,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
      ```
 
      Jeśli skrypt już tam jest, porównujesz `python3 [ścieżka skryptu] --version` z `SCRIPT_VERSION` w kopii z repozytorium i pobierasz go ponownie tylko wtedy, gdy jest starszy albo nie wypisuje wersji (kopie sprzed 1.0.0 nie znają `--version`). Potem raz uruchamiasz `python3 [ścieżka skryptu] [ścieżka repozytorium]` w tym repozytorium: powinien wypisać `NO WORK` albo `WORK`. Jeśli `python3` nie jest dostępny albo skrypt wypisze coś innego (na przykład `NOZBE UNREACHABLE`), mówisz mi, co wypisał, nie używasz skryptu i korzystasz z promptu bez niego. Poniżej `[ścieżka skryptu]` to pełna ścieżka skryptu (na przykład `/Users/[ja]/.claude/scheduled-tasks/nozbe_quick_check.py`).
-   - Tworzysz w Claude (albo w aplikacji AI, której używam) na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut przez całą dobę (cron `*/15 * * * *`), z jednym z poniższych promptów: pierwszym, jeśli skrypt szybkiego sprawdzenia jest zainstalowany, w przeciwnym razie drugim. Wpisujesz w nim pełną ścieżkę repozytorium i ścieżkę skryptu. Jeśli podam inne godziny, używasz ich. Tworzysz je z tej sesji, otwartej w repozytorium: zaplanowane uruchomienia pracują w folderze sesji, która utworzyła zadanie, a nie w ścieżce podanej w prompcie, więc to tam czytają AGENTS.md i `.claude/settings.json`.
+   - Tworzysz w Claude (albo w aplikacji AI, której używam) na tym komputerze zaplanowane zadanie o nazwie „[nazwa projektu głównego]: praca nad zadaniami delegowanymi do agenta”, uruchamiane co 15 minut przez całą dobę (cron `*/15 * * * *`), z jednym z poniższych promptów: pierwszym, jeśli skrypt szybkiego sprawdzenia jest zainstalowany, w przeciwnym razie drugim. Wpisujesz w nim pełną ścieżkę repozytorium i ścieżkę skryptu. Jeśli podam inne godziny, używasz ich. Tworzysz je z tej sesji, otwartej w repozytorium: zaplanowane uruchomienia pracują w folderze sesji, która utworzyła zadanie, a nie w ścieżce podanej w prompcie, więc to tam czytają AGENTS.md i `.claude/settings.json`.
    - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md (z ostatnim zdaniem tylko wtedy, gdy skrypt szybkiego sprawdzenia jest zainstalowany):
 
      ```markdown
@@ -97,7 +97,7 @@ Użyj tego promptu w repozytorium, gdy Nozbe jest już połączone przez MCP. Sp
 
    To zadanie prosi o każde działanie zapisujące, którego wymagają zasady repozytorium: komentarze i zmiany zadań w Nozbe, commity, pushe i wszystko inne, czego wymaga AGENTS.md albo CLAUDE.md, na przykład buildy albo uploady. Przestrzegaj tych zasad w całości i nie dodawaj własnych ograniczeń (zasada 7.9 w nozbe.pl.md).
    ```
-9. **Sekcja projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu sekcję „Dokumentacja”. Jeśli się zgodzę, tworzysz ją, jeśli jeszcze jej nie ma.
+9. **Sekcja projektu (opcjonalnie).** Pytasz mnie, czy dodać do projektu głównego sekcję „Dokumentacja”. Jeśli się zgodzę, tworzysz ją, jeśli jeszcze jej nie ma.
 10. **Zadanie Agent (opcjonalnie).** Pytasz mnie, czy utworzyć zadanie o nazwie „Agent” w sekcji „Dokumentacja”, w którym zespół zapisuje zasady dla agenta jako komentarze (sekcja 6 w nozbe.pl.md). Jeśli się zgodzę:
     - Tworzysz zadanie w sekcji „Dokumentacja” (tworzysz sekcję, jeśli jeszcze nie istnieje). Delegujesz je do agenta (zasada 6.3 w nozbe.pl.md). Gdy zadanie zostanie utworzone, zapisujesz jego ID: AGENTS.md odwołuje się do zadania przez ID, więc link działa nawet po zmianie nazwy zadania.
     - Dodajesz ten wiersz do sekcji Nozbe w AGENTS.md:
