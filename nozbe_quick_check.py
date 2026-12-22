@@ -52,7 +52,7 @@ import re
 import sys
 import urllib.request
 
-SCRIPT_VERSION = "1.4.1"
+SCRIPT_VERSION = "1.4.2"
 SERVER_NAME = "nozbe-local"
 
 
@@ -280,8 +280,10 @@ ERROR_TASK = "Quick check failed"
 def already_reported(s, mcp, errors):
     """The open "Quick check failed" task in the home project, delegated to
     the director, has the agent's comment last, with every error line in it
-    (rule 7.8). Whatever AGENTS.md doesn't say (project, director, agent) isn't
-    checked, so an error in AGENTS.md itself is reported once too."""
+    (rule 7.8). Whatever AGENTS.md doesn't say (project, director) isn't
+    checked, so an error in AGENTS.md itself is reported once too. Without the
+    agent's ID, the last comment must be the signed-in user's: the local Nozbe
+    server runs as the agent, so a reply quoting the error still counts as one."""
     filters = {}
     if s["project_ids"]:
         filters["project_id"] = s["project_ids"][0]
@@ -293,8 +295,14 @@ def already_reported(s, mcp, errors):
             continue
         comments = mcp.call("get_comments", task_id=t["id"], limit=100)["comments"]
         last = max(comments, key=lambda c: c["created_at"], default=None)
-        if (last and s["agent_id"] in (None, last.get("author_id"))
-                and all(line in (last.get("body") or "") for line in errors)):
+        if not last or not all(line in (last.get("body") or "") for line in errors):
+            continue
+        if s["agent_id"]:
+            mine = last.get("author_id") == s["agent_id"]
+        else:
+            own = mcp.call("get_comments", task_id=t["id"], author_id="author", limit=100)["comments"]
+            mine = any(c.get("id") == last.get("id") for c in own)
+        if mine:
             return True
     return False
 
