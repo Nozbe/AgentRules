@@ -12,7 +12,8 @@ writes) and asks the local Nozbe MCP server, read-only, for:
     them (rule 2.3),
     leaving out tasks whose due date is still ahead (rule 5.6) and finished
     tasks with a due date: the agent's review checklist (a pinned comment, or
-    one with checkboxes) is there and the last comment is the agent's (rule 3.2);
+    one with checkboxes) is there and the last comment is the agent's, written
+    after the current due date arrived (rule 3.2);
   - comments mentioning the agent on those tasks that the agent hasn't
     answered yet (no later comment by the agent on the same task), also on
     tasks due later.
@@ -21,7 +22,17 @@ Prints exactly one of:
   NO WORK
   WORK
   task <id>: delegated | mention in comment <id>   (one line per task)
+  task <id>: check failed (<reason>)                (a task it couldn't check)
+  check failed: <reason>                            (the whole check failed)
   NOZBE UNREACHABLE: <reason>                       (exit code 2)
+
+Anything the script can't read or check (AGENTS.md, a response, a date, an
+error) counts as work, so the run looks into it instead of skipping it
+silently, and reports it in the "Quick check failed" task (rule 7.8). Once
+that task's last comment is the agent's and already has every "check failed"
+line, those lines are left out, so the same error is reported once, until it
+changes or someone replies. Only a Nozbe MCP server it can't connect to, or
+none configured, is NOZBE UNREACHABLE: a run couldn't do anything then either.
 
 The MCP server comes from, in this order:
   1. --mcp-url, or the NOZBE_MCP_URL environment variable, with headers from
@@ -41,18 +52,31 @@ import re
 import sys
 import urllib.request
 
-SCRIPT_VERSION = "1.3.0"
+SCRIPT_VERSION = "1.4.0"
 SERVER_NAME = "nozbe-local"
 
 
 def fail(msg):
+    """Nozbe can't be reached at all: no run can do anything about it."""
     print(f"NOZBE UNREACHABLE: {msg}")
     sys.exit(2)
+
+
+class CheckError(Exception):
+    """Something the check couldn't read: reported as work (see the top)."""
+
+
+def describe(e):
+    text = " ".join(f"{type(e).__name__}: {e}".split())
+    return text[:200]
 
 
 # These patterns must match the Nozbe section that setup.md step 6 (and
 # step 10, for the Agent task) writes, in English and in Polish
 # (setup.pl.md). Change them together with that template.
+DIRECTOR_RE = re.compile(
+    r"^- (?:Director|Dyrektor): @\S+ \((?:user ID|identyfikator użytkownika): \w+, "
+    r"(?:team member ID|identyfikator członka zespołu): (\w+)\)", re.M)
 AGENT_RE = re.compile(
     r"^- Agent: @(\S+) \((?:user ID|identyfikator użytkownika): \w+, "
     r"(?:team member ID|identyfikator członka zespołu): (\w+)\)", re.M)
@@ -65,48 +89,59 @@ def read_setup(repo):
         with open(os.path.join(repo, "AGENTS.md"), encoding="utf-8") as f:
             text = f.read()
     except OSError as e:
-        fail(f"cannot read AGENTS.md ({e.strerror})")
+        raise CheckError(f"cannot read AGENTS.md ({e.strerror})")
     # Read only the "## Nozbe" section, so other lines in AGENTS.md (or the
     # rules pasted after it) can't be mistaken for the setup.
     section = re.search(r"^## Nozbe[ \t]*$(.*?)(?=^## |\Z)", text, re.M | re.S)
     if section:
         text = section.group(1)
     agent, projects, agent_task = AGENT_RE.search(text), PROJECT_RE.findall(text), AGENT_TASK_RE.search(text)
+    director = DIRECTOR_RE.search(text)
     if not agent or not projects:
-        fail("AGENTS.md has no Nozbe agent or project (see setup.md step 6)")
+        raise CheckError("AGENTS.md has no Nozbe agent or project (see setup.md step 6)")
     return {
         "username": agent.group(1),
         "agent_id": agent.group(2),
         "project_ids": projects,  # the first is the home project
         "agent_task_id": agent_task.group(1) if agent_task else None,
+        "director_id": director.group(1) if director else None,
     }
 
 
 CHECKBOX_RE = re.compile(r"\[[ xX]\]")
 
 
-def due_later(t, now):
-    """The task's due date is still ahead (rule 5.6): a time not reached yet,
-    or an all-day date after today, in this computer's time zone."""
-    due = t.get("due_at")
-    if due is None or due == "":
-        return False
+def parse_time(value):
+    """An ISO 8601 string or epoch milliseconds as an aware datetime, or None
+    if there's no value. A value we can't read raises CheckError."""
+    if value is None or value == "":
+        return None
     try:
-        if isinstance(due, (int, float)):
-            due = dt.datetime.fromtimestamp(due / 1000, dt.timezone.utc)
-        else:
-            due = dt.datetime.fromisoformat(str(due).replace("Z", "+00:00"))
-            if due.tzinfo is None:
-                due = due.replace(tzinfo=dt.timezone.utc)
+        if isinstance(value, (int, float)):
+            return dt.datetime.fromtimestamp(value / 1000, dt.timezone.utc)
+        when = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)
     except (ValueError, OverflowError, OSError):
-        return False  # a date we can't read doesn't hold the task back
-    if t.get("is_all_day"):
-        # Nozbe stores an all-day date at midnight, in UTC or in the local
-        # time zone of whoever set it (e.g. 23:00 UTC the day before), so take
-        # the nearest UTC midnight as the day.
-        day = (due.astimezone(dt.timezone.utc) + dt.timedelta(hours=12)).date()
-        return day > now.astimezone().date()
-    return due > now
+        raise CheckError(f"unreadable date {value!r}")
+
+
+def due_start(t):
+    """When the task's due date arrives (rule 5.6): its time, or the start of
+    an all-day date in this computer's time zone. None if there's no date."""
+    due = parse_time(t.get("due_at"))
+    if due is None or not t.get("is_all_day"):
+        return due
+    # Nozbe stores an all-day date at midnight, in UTC or in the local time
+    # zone of whoever set it (e.g. 23:00 UTC the day before), so take the
+    # nearest UTC midnight as the day.
+    day = (due.astimezone(dt.timezone.utc) + dt.timedelta(hours=12)).date()
+    return dt.datetime(day.year, day.month, day.day).astimezone()
+
+
+def due_later(t, now):
+    """The task's due date is still ahead (rule 5.6)."""
+    start = due_start(t)
+    return start is not None and start > now
 
 
 def load_json(path):
@@ -182,9 +217,9 @@ class Mcp:
         try:
             msg = json.loads(text)
         except ValueError:
-            fail(f"{method}: unexpected response from the MCP server")
+            raise CheckError(f"{method}: unexpected response from the MCP server")
         if "error" in msg:
-            fail(f"{method}: {msg['error'].get('message')}")
+            raise CheckError(f"{method}: {msg['error'].get('message')}")
         return msg["result"]
 
     def call(self, tool, optional=False, **args):
@@ -192,7 +227,7 @@ class Mcp:
         if res.get("isError"):
             if optional:
                 return None
-            fail(f"{tool}: {res['content'][0].get('text', '')[:200]}")
+            raise CheckError(f"{tool}: {res['content'][0].get('text', '')[:200]}")
         return json.loads(res["content"][0]["text"])
 
 
@@ -205,9 +240,59 @@ def main():
     a = p.parse_args()
     if not a.repo:
         p.error("the repository path is required")
+    work, errors = {}, []
+    try:
+        s = read_setup(a.repo)
+        mcp = Mcp(*find_server(a.repo, a.mcp_url))
+    except Exception as e:  # anything unexpected: let the run look into it
+        s = mcp = None
+        errors.append(f"check failed: {describe(e)}")
+    if mcp:
+        try:
+            work, errors = check(s, mcp)
+        except Exception as e:
+            errors.append(f"check failed: {describe(e)}")
+        errors = list(dict.fromkeys(errors))  # each line once
+        if errors:
+            try:
+                if already_reported(s, mcp, errors):
+                    errors = []
+            except Exception:
+                pass  # can't tell: report them again
+    if not work and not errors:
+        print("NO WORK")
+        return
+    print("WORK")
+    for tid, why in work.items():
+        print(f"task {tid}: {', '.join(why)}")
+    for line in errors:
+        print(line)
 
-    s = read_setup(a.repo)
-    mcp = Mcp(*find_server(a.repo, a.mcp_url))
+
+ERROR_TASK = "Quick check failed"
+
+
+def already_reported(s, mcp, errors):
+    """The open "Quick check failed" task in the home project, delegated to
+    the director, has the agent's comment last, with every error line in it
+    (rule 7.8)."""
+    if not s["director_id"]:
+        return False
+    tasks = mcp.call("get_tasks", project_id=s["project_ids"][0], responsible_id=s["director_id"],
+                     query=ERROR_TASK, limit=50)["tasks"]
+    for t in tasks:
+        if (t.get("name") or "").strip() != ERROR_TASK:
+            continue
+        comments = mcp.call("get_comments", task_id=t["id"], limit=100)["comments"]
+        last = max(comments, key=lambda c: c["created_at"], default=None)
+        if (last and last.get("author_id") == s["agent_id"]
+                and all(line in (last.get("body") or "") for line in errors)):
+            return True
+    return False
+
+
+def check(s, mcp):
+    """The work found, as ({task id: [reasons]}, [check failed lines])."""
     agent, agent_task = s["agent_id"], s["agent_task_id"]
     projects = set(s["project_ids"])
     project_links = [f"/projects/{p}" for p in projects]
@@ -235,44 +320,53 @@ def main():
 
     now = dt.datetime.now(dt.timezone.utc)
     def finished(t):
-        """Done and left delegated to the agent because it has a due date (rule 3.2)."""
-        if not t.get("due_at"):
+        """Done and left delegated to the agent because it has a due date (rule 3.2),
+        and not due again since: the agent's last comment came after the current
+        due date arrived. A repeating task's next copy carries over the earlier
+        comments, checklist included, so without this it would look finished."""
+        start = due_start(t)
+        if start is None:
             return False
         if not any(c.get("is_pinned") or CHECKBOX_RE.search(c.get("body") or "")
                    for c in comments_by_agent(t["id"])):
             return False
         comments = mcp.call("get_comments", task_id=t["id"], limit=100)["comments"]
         last = max(comments, key=lambda c: c["created_at"], default=None)
-        return last is not None and last.get("author_id") == agent
+        if last is None or last.get("author_id") != agent:
+            return False
+        written = parse_time(last.get("created_at"))
+        if written is None:
+            raise CheckError(f"comment {last.get('id')} has no date")
+        return written >= start
 
-    work = {}
+    work, errors = {}, []
     delegated = mcp.call("get_tasks", responsible_id=agent, limit=1000)
     if delegated.get("has_more"):
         print("warning: more than 1000 tasks are delegated to the agent; some were not checked",
               file=sys.stderr)
     for t in delegated["tasks"]:
-        task_cache[t["id"]] = t
-        if not due_later(t, now) and ours(t) and not finished(t):
-            work.setdefault(t["id"], []).append("delegated")
+        try:
+            task_cache[t["id"]] = t
+            if not due_later(t, now) and ours(t) and not finished(t):
+                work.setdefault(t["id"], []).append("delegated")
+        except Exception as e:  # a task we can't check is work, not skipped
+            errors.append(f"task {t.get('id', '?')}: check failed ({describe(e)})")
 
     # Nozbe stores a mention as plain "@Name" text; @all and groups never match.
     mention = re.compile(rf"@{re.escape(s['username'])}(?![\w.-])", re.I)
     for c in mcp.call("get_comments", query=f"@{s['username']}", limit=200)["comments"]:
         if c.get("author_id") == agent or not mention.search(c.get("body") or ""):
             continue
-        tid = c["task_id"]
-        if tid == agent_task or not ours(task(tid)):
-            continue
-        answered = any(a["created_at"] > c["created_at"] for a in comments_by_agent(tid))
-        if not answered:
-            work.setdefault(tid, []).append(f"mention in comment {c['id']}")
-
-    if not work:
-        print("NO WORK")
-        return
-    print("WORK")
-    for tid, why in work.items():
-        print(f"task {tid}: {', '.join(why)}")
+        tid = c.get("task_id", "?")
+        try:
+            if tid == agent_task or not ours(task(tid)):
+                continue
+            answered = any(a["created_at"] > c["created_at"] for a in comments_by_agent(tid))
+            if not answered:
+                work.setdefault(tid, []).append(f"mention in comment {c['id']}")
+        except Exception as e:  # a mention we can't check is work, not skipped
+            errors.append(f"task {tid}: check failed ({describe(e)})")
+    return work, errors
 
 
 if __name__ == "__main__":
