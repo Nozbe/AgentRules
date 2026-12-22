@@ -52,7 +52,7 @@ import re
 import sys
 import urllib.request
 
-SCRIPT_VERSION = "1.4.0"
+SCRIPT_VERSION = "1.4.1"
 SERVER_NAME = "nozbe-local"
 
 
@@ -85,11 +85,16 @@ AGENT_TASK_RE = re.compile(r"^- \*\*(?:Agent task|Zadanie Agent):\*\*.*?/task_id
 
 
 def read_setup(repo):
+    """Return (setup, error). With an error, setup still has whatever could be
+    read, so already_reported can look for an earlier report. The error names
+    the file's full path, so repositories with the same error don't get mixed up."""
+    path = os.path.join(os.path.abspath(repo), "AGENTS.md")
+    text, error = "", None
     try:
-        with open(os.path.join(repo, "AGENTS.md"), encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             text = f.read()
-    except OSError as e:
-        raise CheckError(f"cannot read AGENTS.md ({e.strerror})")
+    except (OSError, ValueError) as e:  # ValueError: not UTF-8
+        error = f"cannot read {path} ({getattr(e, 'strerror', None) or type(e).__name__})"
     # Read only the "## Nozbe" section, so other lines in AGENTS.md (or the
     # rules pasted after it) can't be mistaken for the setup.
     section = re.search(r"^## Nozbe[ \t]*$(.*?)(?=^## |\Z)", text, re.M | re.S)
@@ -97,15 +102,15 @@ def read_setup(repo):
         text = section.group(1)
     agent, projects, agent_task = AGENT_RE.search(text), PROJECT_RE.findall(text), AGENT_TASK_RE.search(text)
     director = DIRECTOR_RE.search(text)
-    if not agent or not projects:
-        raise CheckError("AGENTS.md has no Nozbe agent or project (see setup.md step 6)")
+    if not error and (not agent or not projects):
+        error = f"{path} has no Nozbe agent or project (see setup.md step 6)"
     return {
-        "username": agent.group(1),
-        "agent_id": agent.group(2),
+        "username": agent.group(1) if agent else None,
+        "agent_id": agent.group(2) if agent else None,
         "project_ids": projects,  # the first is the home project
         "agent_task_id": agent_task.group(1) if agent_task else None,
         "director_id": director.group(1) if director else None,
-    }
+    }, error
 
 
 CHECKBOX_RE = re.compile(r"\[[ xX]\]")
@@ -241,17 +246,17 @@ def main():
     if not a.repo:
         p.error("the repository path is required")
     work, errors = {}, []
+    s = mcp = None
     try:
-        s = read_setup(a.repo)
+        s, setup_error = read_setup(a.repo)
+        if setup_error:
+            errors.append(f"check failed: {setup_error}")
         mcp = Mcp(*find_server(a.repo, a.mcp_url))
     except Exception as e:  # anything unexpected: let the run look into it
-        s = mcp = None
         errors.append(f"check failed: {describe(e)}")
     if mcp:
-        try:
+        if not errors:
             work, errors = check(s, mcp)
-        except Exception as e:
-            errors.append(f"check failed: {describe(e)}")
         errors = list(dict.fromkeys(errors))  # each line once
         if errors:
             try:
@@ -275,17 +280,20 @@ ERROR_TASK = "Quick check failed"
 def already_reported(s, mcp, errors):
     """The open "Quick check failed" task in the home project, delegated to
     the director, has the agent's comment last, with every error line in it
-    (rule 7.8)."""
-    if not s["director_id"]:
-        return False
-    tasks = mcp.call("get_tasks", project_id=s["project_ids"][0], responsible_id=s["director_id"],
-                     query=ERROR_TASK, limit=50)["tasks"]
+    (rule 7.8). Whatever AGENTS.md doesn't say (project, director, agent) isn't
+    checked, so an error in AGENTS.md itself is reported once too."""
+    filters = {}
+    if s["project_ids"]:
+        filters["project_id"] = s["project_ids"][0]
+    if s["director_id"]:
+        filters["responsible_id"] = s["director_id"]
+    tasks = mcp.call("get_tasks", query=ERROR_TASK, limit=50, **filters)["tasks"]
     for t in tasks:
         if (t.get("name") or "").strip() != ERROR_TASK:
             continue
         comments = mcp.call("get_comments", task_id=t["id"], limit=100)["comments"]
         last = max(comments, key=lambda c: c["created_at"], default=None)
-        if (last and last.get("author_id") == s["agent_id"]
+        if (last and s["agent_id"] in (None, last.get("author_id"))
                 and all(line in (last.get("body") or "") for line in errors)):
             return True
     return False
@@ -340,32 +348,42 @@ def check(s, mcp):
         return written >= start
 
     work, errors = {}, []
-    delegated = mcp.call("get_tasks", responsible_id=agent, limit=1000)
-    if delegated.get("has_more"):
-        print("warning: more than 1000 tasks are delegated to the agent; some were not checked",
-              file=sys.stderr)
-    for t in delegated["tasks"]:
-        try:
-            task_cache[t["id"]] = t
-            if not due_later(t, now) and ours(t) and not finished(t):
-                work.setdefault(t["id"], []).append("delegated")
-        except Exception as e:  # a task we can't check is work, not skipped
-            errors.append(f"task {t.get('id', '?')}: check failed ({describe(e)})")
 
-    # Nozbe stores a mention as plain "@Name" text; @all and groups never match.
-    mention = re.compile(rf"@{re.escape(s['username'])}(?![\w.-])", re.I)
-    for c in mcp.call("get_comments", query=f"@{s['username']}", limit=200)["comments"]:
-        if c.get("author_id") == agent or not mention.search(c.get("body") or ""):
-            continue
-        tid = c.get("task_id", "?")
-        try:
-            if tid == agent_task or not ours(task(tid)):
+    def check_delegated():
+        delegated = mcp.call("get_tasks", responsible_id=agent, limit=1000)
+        if delegated.get("has_more"):
+            print("warning: more than 1000 tasks are delegated to the agent; some were not checked",
+                  file=sys.stderr)
+        for t in delegated["tasks"]:
+            try:
+                task_cache[t["id"]] = t
+                if not due_later(t, now) and ours(t) and not finished(t):
+                    work.setdefault(t["id"], []).append("delegated")
+            except Exception as e:  # a task we can't check is work, not skipped
+                errors.append(f"task {t.get('id', '?')}: check failed ({describe(e)})")
+
+    def check_mentions():
+        # Nozbe stores a mention as plain "@Name" text; @all and groups never match.
+        mention = re.compile(rf"@{re.escape(s['username'])}(?![\w.-])", re.I)
+        for c in mcp.call("get_comments", query=f"@{s['username']}", limit=200)["comments"]:
+            if c.get("author_id") == agent or not mention.search(c.get("body") or ""):
                 continue
-            answered = any(a["created_at"] > c["created_at"] for a in comments_by_agent(tid))
-            if not answered:
-                work.setdefault(tid, []).append(f"mention in comment {c['id']}")
-        except Exception as e:  # a mention we can't check is work, not skipped
-            errors.append(f"task {tid}: check failed ({describe(e)})")
+            tid = c.get("task_id", "?")
+            try:
+                if tid == agent_task or not ours(task(tid)):
+                    continue
+                answered = any(a["created_at"] > c["created_at"] for a in comments_by_agent(tid))
+                if not answered:
+                    work.setdefault(tid, []).append(f"mention in comment {c['id']}")
+            except Exception as e:  # a mention we can't check is work, not skipped
+                errors.append(f"task {tid}: check failed ({describe(e)})")
+
+    # Separately, so an error in one never hides the work the other finds.
+    for part in (check_delegated, check_mentions):
+        try:
+            part()
+        except Exception as e:
+            errors.append(f"check failed: {describe(e)}")
     return work, errors
 
 

@@ -31,7 +31,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
 
    For each further project from step 5, add another Project line after the first one, in the same form. The first Project line is the home project (nozbe.md rule 2.3).
 
-   Keep these lines exactly in this form: the quick-check script (`nozbe_quick_check.py`, step 8) reads the agent line, every Project line and the Agent task line from step 10. If this template changes, change the script's patterns with it.
+   Keep these lines exactly in this form: the quick-check script (`nozbe_quick_check.py`, step 8) reads the director line, the agent line, every Project line and the Agent task line from step 10. If this template changes, change the script's patterns with it.
 
    Then make sure Claude Code reads AGENTS.md: if there's no CLAUDE.md, create one containing only `@AGENTS.md`. If CLAUDE.md exists but doesn't import AGENTS.md, add `@AGENTS.md` at its top.
 7. **Rules.** Once the Nozbe setup is done, ask me how to add the rules, `nozbe.md` from https://github.com/Nozbe/AgentRules:
@@ -44,7 +44,7 @@ Use this prompt in a repository once Nozbe is connected over MCP. It checks Nozb
      mkdir -p ~/.claude/scheduled-tasks && curl -fsSL https://raw.githubusercontent.com/Nozbe/AgentRules/main/nozbe_quick_check.py -o ~/.claude/scheduled-tasks/nozbe_quick_check.py
      ```
 
-     If it's already there, compare `python3 [script path] --version` with `SCRIPT_VERSION` in the repository's copy and download it again only if it's older or prints no version (copies from before 1.0.0 don't know `--version`). Then run `python3 [script path] [repository path]` once, in this repository: it should print `NO WORK` or `WORK`. If `python3` isn't available or it prints anything else (for example `NOZBE UNREACHABLE`), tell me what it printed, don't use the script, and go on with the prompt without it. Below, `[script path]` is the script's full path (for example `/Users/[me]/.claude/scheduled-tasks/nozbe_quick_check.py`).
+     If it's already there, compare `python3 [script path] --version` with `SCRIPT_VERSION` in the repository's copy and download it again only if it's older or prints no version (copies from before 1.0.0 don't know `--version`). Then run `python3 [script path] [repository path]` once, in this repository: it should print `NO WORK` or `WORK`, with no `check failed` line. If `python3` isn't available or it prints anything else (for example `NOZBE UNREACHABLE`, or `WORK` with a `check failed` line), tell me what it printed, don't use the script, and go on with the prompt without it. Below, `[script path]` is the script's full path (for example `/Users/[me]/.claude/scheduled-tasks/nozbe_quick_check.py`).
    - Create a scheduled task in Claude (or the AI app I use) on this computer named "[home project name]: work on tasks delegated to the agent", running every 15 minutes, around the clock (cron `*/15 * * * *`), with one of the prompts below: the first if the quick-check script is installed, the second otherwise. Fill in the repository's full path and the script path. If I give other hours, use those. Create it from this session, opened in the repository: the scheduled runs work in the folder of the session that creates the task, not in the path the prompt names, so that's where they read AGENTS.md and `.claude/settings.json`.
    - Add this line to the Nozbe section of AGENTS.md (with the last sentence only if the quick-check script is installed):
 
